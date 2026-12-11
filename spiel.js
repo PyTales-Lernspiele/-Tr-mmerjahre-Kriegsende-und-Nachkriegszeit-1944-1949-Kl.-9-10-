@@ -2,288 +2,565 @@
 
 const game = document.querySelector('#game');
 const panel = document.querySelector('#panel');
-const saveKey = 'pytales:' + story.title;
-let history = [];
-let view = 'cover';
-let earlierEdition = false;
-let previousPicture;
-let previousChapter;
-
-function element(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  if (className) node.className = className;
-  return node;
+const key = 'pytales:truemmerjahre:suche:v1';
+const legacyKey = 'pytales:Trümmerjahre';
+const icons = {
+  dossier: 'M3 7h6l2 2h10v10H3z M3 7V5h6l2 2',
+  map: 'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15m6-12v15',
+  book: 'M3 5q5-2 9 2 4-4 9-2v14q-5-2-9 2-4-4-9-2z M12 7v14',
+  clock: 'M12 5v7l5 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+  pin: 'M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 0 1 14 0z M14.5 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
+  letter: 'M3 5h18v14H3z M3 6l9 7 9-7',
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  glass: 'M15.5 15.5l5 5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+  tin: 'M3 8l9-4 9 3-9 4z M3 8v9l9 4 9-5V7 M12 11v10',
+  chevron: 'M9 5l7 7-7 7',
+};
+function icon(id) {
+  const img = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  img.setAttribute('viewBox', '0 0 24 24');
+  img.setAttribute('class', 'icon');
+  img.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(img.namespaceURI, 'path');
+  path.setAttribute('d', icons[id]);
+  img.append(path);
+  return img;
 }
-
-function button(label, style, action) {
-  const node = element('button', label, style);
-  node.type = 'button';
-  node.addEventListener('click', action);
-  return node;
+function el(tag, value, cls) {
+  const n = document.createElement(tag);
+  if (value != null) n.textContent = value;
+  if (cls) n.className = cls;
+  return n;
 }
-
-function heading(tag, text) {
-  const title = element(tag, text);
-  title.tabIndex = -1;
-  return title;
+function btn(label, cls, fn) {
+  const b = el('button', label, cls);
+  b.type = 'button';
+  b.addEventListener('click', fn);
+  return b;
 }
-
-function destination(choice, path) {
-  if (earlierEdition && choice.previousTarget) return choice.previousTarget;
-  if (!choice.target.startsWith('schluss-')) return choice.target;
-  const branch = path.find(item => story.routeEndings[item.scene]);
-  if (branch) return story.routeEndings[branch.scene];
-  const secondLife = path.some(item => item.scene === story.endingRouteScene);
-  return 'ende-' + ((secondLife ? 2 : 0) + Number(choice.target.slice(-1)));
+function link(label, url) {
+  const a = el('a', label);
+  a.href = url;
+  return a;
 }
-
-function available(choice, path) {
-  return !choice.requires || path.some(item => item.scene === choice.requires);
+function labeledIcon(label, kind, cls) {
+  const n = el('span', null, cls);
+  n.append(icon(kind), document.createTextNode(label));
+  return n;
 }
+const names = {
+  kaethe: 'Käthe Frings liest am Tisch einen abgenutzten Brief. Ihr Ärmel ist geflickt.',
+  dorn: 'Josef Dorn hält den Schlüsselbund über sein aufgeschlagenes Mietheft.',
+  jan: 'Jan Wrona schlägt am Tor seine Papiere in Wachstuch ein.',
+  helene: 'Helene sitzt mit dem Maßband um den Hals am Fenster und schreibt.',
+  'szene-4': 'Eine Suchhelferin ordnet beschriftete Karteikarten.',
 
-function currentKey() {
-  const last = history.at(-1);
-  if (!last || view === 'result') return last?.scene || 'start';
-  return destination(story.scenes[last.scene].choices[last.pick], history);
+  'geschwister-1944':
+    'In der beschädigten Küche zeigt Pauls Schwester auf die Karte. Paul beugt sich zu ihr, der Schlüssel liegt in der grünen Blechdose.',
+  'szene-8': 'Am beschädigten Fenster der Werkstatt.',
+  'szene-13': 'Am Fenster wird die Antwort entgegengenommen.',
+  'hof-1944': 'Blick auf Torbogen, Doppelfenster und Pumpe vor dem letzten Kriegswinter.',
+  'hof-1945': 'Derselbe Hof mit eingestürztem Dach, Schutt und verbretterter Tür.',
+  'hof-1949': 'Der Hof mit geflicktem Dach, Bohnenranken und einer offenen Mauer.',
+  'dose-1944': 'Die grüne Blechdose mit Bildpostkarte und Schlüssel.',
+  'dose-1946': 'Eine Delle im Deckel, eine geknickte Karte und eine Schnur am Schlüssel.',
+  'dose-1949': 'Rost und blanke Kanten an der Dose, eine geflickte Karte und neue Briefe.',
+};
+function picture(id, cls) {
+  const n = el('img', null, cls);
+  n.src = (id.startsWith('szene-') ? 'bilder/' : 'bilder/suche/') + id + '.webp';
+  n.alt = names[id] || 'Illustration zur erzählten Szene.';
+  return n;
 }
-
-function persist() {
-  try { localStorage.setItem(saveKey, JSON.stringify({history, view, edition: 2, earlierEdition})); } catch { /* Play continues without storage. */ }
+function fresh(name = 'Hilde') {
+  return { version: 1, name, scene: 'karte', path: [], draft: {} };
 }
-
+let state;
+let onCover = true;
+let storageNote = '';
+let hasOld = false;
+function own(obj, key) {
+  return typeof key === 'string' && Object.hasOwn(obj, key);
+}
+function quality(path) {
+  return path.findLast((row) => row.result)?.result;
+}
+function choices(scene, path) {
+  return (scene.choices || []).filter((c) => !c.requires || c.requires === quality(path));
+}
+function validate(saved) {
+  if (
+    !saved ||
+    saved.version !== 1 ||
+    typeof saved.name !== 'string' ||
+    !saved.name.trim() ||
+    saved.name.length > 40 ||
+    !Array.isArray(saved.path) ||
+    saved.path.length > 150
+  )
+    return false;
+  let id = 'karte';
+  const visited = [];
+  for (const step of saved.path) {
+    if (!step || step.id !== id || !own(SZENEN, id) || !own(SZENEN, step.to)) return false;
+    const scene = SZENEN[id];
+    if (scene.task ? step.to !== scene.next : !choices(scene, visited).some((c) => c.to === step.to))
+      return false;
+    if (scene.task === 'anfrage') {
+      if (
+        !['knapp', 'genau'].includes(step.result) ||
+        typeof step.letter !== 'string' ||
+        step.letter.length > 3500
+      )
+        return false;
+    } else if (step.result || step.letter) return false;
+    visited.push(step);
+    id = step.to;
+  }
+  return (
+    saved.scene === id &&
+    own(SZENEN, id) &&
+    saved.draft &&
+    typeof saved.draft === 'object' &&
+    !Array.isArray(saved.draft)
+  );
+}
 function restore() {
+  let raw;
   try {
-    const saved = JSON.parse(localStorage.getItem(saveKey));
-    if (!saved || !['scene', 'result', 'ending'].includes(saved.view) || !Array.isArray(saved.history)) return;
-    const oldBranchVisited = saved.history.some(item => /^weg-(?:[3-9]|1[01])(?:-|$)/.test(item?.scene));
-    earlierEdition = saved.earlierEdition === true || (!saved.edition && oldBranchVisited);
-    let key = 'start';
-    const prior = [];
-    for (const item of saved.history) {
-      if (item.scene !== key || !Number.isInteger(item.pick)) return;
-      const choice = story.scenes[key]?.choices[item.pick];
-      if (!choice || !available(choice, prior)) return;
-      prior.push(item);
-      key = destination(choice, prior);
-    }
-    if (saved.view === 'result' && !saved.history.length) return;
-    if (saved.view === 'ending' && !story.endings[key]) {
-      if (!story.scenes[key]) return;
-      saved.view = 'scene'; // Earlier releases ended at what is now the second act.
-    }
-    if (saved.view === 'scene' && !story.scenes[key]) return;
-    history = saved.history;
-    view = saved.view;
-  } catch { /* Missing or obsolete save. */ }
+    hasOld = !!localStorage.getItem(legacyKey);
+    raw = localStorage.getItem(key);
+  } catch {
+    storageNote = 'Der Browser kann diesen Spielstand nur bis zum Schließen der Seite behalten.';
+    return;
+  }
+  if (!raw) return;
+  try {
+    const saved = JSON.parse(raw);
+    if (!validate(saved)) throw new Error('incomplete');
+    state = saved;
+    onCover = false;
+  } catch {
+    storageNote = 'Der gespeicherte Stand lässt sich nicht laden. Du kannst die Suche neu beginnen.';
+  }
 }
-
-function openPanel(title, content) {
-  panel.querySelector('h2').textContent = title;
-  panel.querySelector('#panelBody').replaceChildren(...content);
+function persist() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+    storageNote = '';
+  } catch {
+    storageNote = 'Der Browser kann diesen Spielstand nur bis zum Schließen der Seite behalten.';
+  }
+}
+function fmt(line) {
+  return line.replaceAll('{name}', () => state?.name || 'Hilde');
+}
+function modal(title, ...nodes) {
+  panel.querySelector('#panelTitle').textContent = title;
+  panel.querySelector('#panelBody').replaceChildren(...nodes);
   if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
+  panel.querySelector('.close').focus({ preventScroll: true });
 }
-
-function showSources() {
-  const entries = story.sources.map(([publisher,title,url,note]) => {
-    const row = element('li');
-    const link = element('a', publisher + ' · ' + title);
-    link.href = url;
-    row.append(link, element('p', note));
-    return row;
-  });
-  const list = element('ul');
-  list.append(...entries);
-  openPanel('Quellen & Spielwelt', [element('p', story.role), element('p','Die Figuren und ihre Gespräche sind erfunden. Die eigens illustrierten Szenen sind Rekonstruktionen.'),list]);
+function legacy() {
+  const p = el('p', null, 'legacy');
+  p.append(link('Früheren Spielstand im Original weiterspielen →', 'archiv/index.html'));
+  return p;
 }
-
-function journal() {
-  const list = element('ol');
-  for (const item of history) {
-    const scene = story.scenes[item.scene];
-    const choice = scene.choices[item.pick];
-    const row = element('li');
-    row.append(element('strong',choice.label), element('p',choice.result || story.scenes[choice.target]?.text || story.endings[choice.target]?.text));
-    list.append(row);
-  }
-  if (!history.length) return element('p','Deine erste Entscheidung steht noch aus.');
-  return list;
-}
-
-function plate(index, animatePicture) {
-  const figure = element('figure', '', 'plate');
-  const img = element('img');
-  img.src = 'bilder/szene-' + index + '.webp';
-  img.alt = story.images[index];
-  img.width = 512;
-  img.height = 512;
-  img.className = 'illustration';
-  const caption = element('figcaption');
-  caption.append(element('span', story.images[index]));
-  const enlarge = button('Vergrößern', 'picture-button', () => {
-    const full = img.cloneNode();
-    full.className = 'full-picture';
-    openPanel('Szenenbild', [full, element('p', story.images[index])]);
-  });
-  caption.append(enlarge);
-  figure.append(img, caption);
-  if (animatePicture && previousPicture !== undefined && previousPicture !== index && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const previous = element('img', '', 'previous-picture');
-    previous.alt = '';
-    previous.setAttribute('aria-hidden', 'true');
-    previous.src = 'bilder/szene-' + previousPicture + '.webp';
-    figure.append(previous);
-    previous.addEventListener('animationend', () => previous.remove(), {once:true});
-  }
-  previousPicture = index;
-  return figure;
-}
-
-function go(next) {
-  view = next;
+function visit(to, result, letter) {
+  const row = { id: state.scene, to };
+  if (result) Object.assign(row, { result, letter });
+  state.path.push(row);
+  state.scene = to;
+  state.draft = {};
   persist();
   render(true);
 }
-
-function actTitle(chapter) {
-  if (chapter <= 2 || (chapter === 3 && !history.some(item => item.scene === 'weg-2'))) return story.acts[0];
-  const second = history.some(item => item.scene === story.endingRouteScene);
-  if (chapter <= 11) return story.acts[second ? 2 : 1];
-  if (chapter <= 14) return story.acts[3];
-  return story.acts[chapter <= 16 ? 4 : 5];
+function visited() {
+  return state ? [...state.path.map((p) => p.id), state.scene] : [];
 }
-
-function chapterCount() { return earlierEdition ? 9 : story.chapters; }
-
-function showJournal() {
-  const subject = element('p',story.goal,'journal-goal');
-  const log = journal();
-  const content = [subject,log];
-  if (earlierEdition) {
-    content.push(button('Am früheren Abzweig weiterspielen', 'primary', () => {
-      const gate = history.findIndex(item => story.scenes[item.scene]?.choices[item.pick].previousTarget);
-      if (gate < 0) return;
-      openConfirmation(gate);
-    }));
+function notes() {
+  const evidence = new Map();
+  for (const id of visited()) for (const ev of SZENEN[id].evidence || []) evidence.set(ev.id, ev);
+  return [...evidence.values()];
+}
+function sources(ids) {
+  const entries = ids ? QUELLEN.filter((s) => ids.includes(s.id)) : QUELLEN;
+  const intro = el(
+    'p',
+    'Die Familie Lenz, ihre Post, die Anfragen, der Hof „Im Hof 12“ und die Wartezeiten sind für dieses Spiel erfunden. Die gezeichneten Ansichten sind Illustrationen. Die folgenden Quellen belegen den historischen Rahmen.',
+    'panelintro',
+  );
+  const list = el('div', null, 'source-list');
+  for (const s of entries) {
+    const row = el('article');
+    const links = el('p', null, 'source-links');
+    links.append(link('Zum Nachweis ↗', s.url));
+    if (s.beleg) links.append(link('Zum zweiten Nachweis ↗', s.beleg));
+    for (const a of links.children) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    row.append(
+      el('small', s.typ, 'eyebrow'),
+      el('h3', s.titel),
+      el('p', s.angabe, 'citation'),
+      el('p', s.text),
+    );
+    if (s.abbildung) {
+      const fig = el('figure', null, 'source-photo');
+      const img = el('img');
+      img.src = s.abbildung;
+      img.alt =
+        'Schwarzweißaufnahme der beschädigten Kölner Innenstadt mit Dom, Rhein und unterbrochener Brückenverbindung.';
+      img.loading = 'lazy';
+      fig.append(img, el('figcaption', s.bildtitel));
+      row.append(fig);
+    }
+    row.append(links);
+    list.append(row);
   }
-  openPanel('Dein Spielweg',content);
+  const whole = btn('Alle Quellen ansehen', 'text-button', () => sources());
+  modal(ids ? 'Quellen zu dieser Szene' : 'Quellen & Spielwelt', intro, list, ...(ids ? [whole] : []));
 }
-
-function openConfirmation(gate) {
-  const body = panel.querySelector('#panelBody');
-  body.replaceChildren(element('p','Deine bisherigen Entscheidungen bis zur Wahl des Lebenswegs bleiben erhalten. Die späteren Kapitel spielst du in der erweiterten Fassung erneut.'),
-    button('Erweiterte Kapitel beginnen','primary',()=>{
-      history = history.slice(0,gate+1);
-      earlierEdition = false;
-      panel.close();
-      go('scene');
-    }),button('Zurück zum Spielweg','quiet',showJournal));
-}
-
-function toolbar(chapter) {
-  const bar = element('div','','toolbar');
-  const progress = element('div','','progress');
-  progress.setAttribute('aria-label','Kapitel ' + chapter + ' von ' + chapterCount());
-  for (let i=1; i<=chapterCount(); i++) progress.append(element('span','',i<=chapter?'on':''));
-  bar.append(progress,button('Dein Spielweg','quiet',showJournal));
-  return bar;
-}
-
-function recall(scene) {
-  const before = view === 'result' ? history.slice(0,-1) : history;
-  for (const item of before.slice().reverse()) {
-    const memory = scene.recalls[item.scene + ':' + item.pick];
-    if (memory) return memory;
+function dossier() {
+  const intro = el(
+    'p',
+    state
+      ? 'Die Suchmappe von ' + state.name + ' und Paul Lenz. Zu jedem Eintrag gehört, woher ihr ihn kennt.'
+      : 'Hier sammeln die Geschwister, was sich über Helene belegen lässt. Der erste Eintrag entsteht, wenn du ihre Karte entziffert hast.',
+    'panelintro',
+  );
+  const content = [intro];
+  const evidence = notes();
+  for (const [status, title] of [
+    ['gesichert', 'Gesichertes Wissen'],
+    ['vermutet', 'Vermutungen & offene Fragen'],
+    ['widerlegt', 'Aufgeklärte Irrtümer'],
+  ]) {
+    const group = el('section', null, 'dossier-section status-' + status);
+    group.append(el('h3', title));
+    const selected = evidence.filter((n) => n.status === status);
+    if (!selected.length) group.append(el('p', 'Noch kein Eintrag.', 'empty'));
+    for (const n of selected) {
+      const entry = el('div', null, 'fact');
+      entry.append(el('strong', n.title), el('p', fmt(n.text)));
+      group.append(entry);
+    }
+    content.push(group);
   }
+  const log = el('details', null, 'log');
+  log.append(el('summary', 'Begegnungen und Familienpost nachlesen'));
+  for (const id of visited()) {
+    const s = SZENEN[id];
+    const page = el('details');
+    page.append(el('summary', s.date + ' · ' + s.title));
+    for (const p of s.paragraphs) page.append(el('p', fmt(p)));
+    const copy = state.path.find((step) => step.id === id)?.letter;
+    if (copy) page.append(el('p', copy, 'letter-copy'));
+    log.append(page);
+  }
+  if (state) content.push(log, btn('Neue Suche beginnen', 'text-button', restart));
+  if (hasOld) content.push(legacy());
+  modal('Das Dossier', ...content);
 }
-
-function barTitle(body, title, chapter) {
-  const subtitle = element('p', actTitle(chapter), 'story-act');
-  body.insertBefore(subtitle,title);
+function newSearch() {
+  state = null;
+  onCover = true;
+  storageNote = '';
+  try {
+    localStorage.removeItem(key);
+  } catch {}
+  panel.close();
+  render(true);
 }
-
+function restart() {
+  modal(
+    'Neu anfangen?',
+    el('p', 'Eine neue Suche ersetzt diesen Spielstand auf deinem Gerät.'),
+    btn('Aktuellen Spielstand behalten', 'choice', () => panel.close()),
+    btn('Neue Suche beginnen', 'primary', newSearch),
+  );
+}
+function otherRoute() {
+  const branch = state.path.findIndex((row) => row.id === 'gabel');
+  const opposite = state.path[branch].to === 'nStart' ? 'aStart' : 'nStart';
+  const label =
+    opposite === 'aStart'
+      ? 'Mit der Suche über die Akten beginnen'
+      : 'Mit der Suche über die Nachbarn beginnen';
+  const change = btn(label, 'choice', () => {
+    state.path = state.path.slice(0, branch);
+    state.scene = 'gabel';
+    state.draft = {};
+    panel.close();
+    visit(opposite);
+  });
+  const startOver = btn('Neue Suche beginnen', 'text-button', newSearch);
+  modal(
+    'Den anderen Weg spielen?',
+    el(
+      'p',
+      'Du kannst mit ' +
+        state.name +
+        ' am Abzweig im Frühjahr 1945 einsteigen. Die bisherigen Einträge ab dieser Weggabelung werden dabei ersetzt. Du kannst auch mit einer leeren Mappe ganz von vorn anfangen.',
+    ),
+    change,
+    btn('Aktuellen Spielstand behalten', 'choice', () => panel.close()),
+    startOver,
+  );
+}
+function objectView(type) {
+  const year = state ? SZENEN[state.scene].year : 1944;
+  const title = type === 'dose' ? 'Die Blechdose' : 'Der Hinterhof';
+  const list = el('div', null, 'object-pages');
+  const years = (type === 'dose' ? [1944, 1946, 1949] : [1944, 1945, 1949]).filter((y) => y <= year);
+  for (const y of years) {
+    const id = type + '-' + y;
+    const fig = el('figure');
+    fig.append(picture(id), el('figcaption', y + ' · ' + names[id]));
+    list.append(fig);
+  }
+  modal(title, list, el('p', 'Gezeichnete Ansicht der fiktiven Familiengeschichte.', 'empty'));
+}
+function archiveCard(title, description, id, fn) {
+  const c = btn('', 'desk-card', fn);
+  const thumb = el('span', null, 'thumbnail');
+  thumb.append(picture(id));
+  const body = el('span', null, 'desk-copy');
+  body.append(el('strong', title), el('span', description));
+  c.append(thumb, body, icon('chevron'));
+  return c;
+}
+function desk() {
+  const section = el('section', null, 'desk');
+  const head = el('div', null, 'ruled-title');
+  head.append(el('h2', 'Auf dem Familientisch'));
+  const grid = el('div', null, 'desk-grid');
+  grid.append(
+    archiveCard('Die Blechdose', 'Den Inhalt betrachten', 'dose-1944', () => objectView('dose')),
+    archiveCard('Der Hinterhof', 'Die Ansicht untersuchen', 'hof-1944', () => objectView('hof')),
+    archiveCard('Das Dossier', 'Den Spuren nachgehen', 'szene-4', dossier),
+  );
+  section.append(head, grid);
+  return section;
+}
+function cover() {
+  const hero = el('section', null, 'hero');
+  const narrative = el('div', null, 'opening');
+  const eyebrow = el('p', null, 'eyebrow cover-kicker');
+  eyebrow.append(el('span', null, 'rule'), document.createTextNode('Ein historisches Suchspiel'));
+  const h1 = el('h1', 'Trümmerjahre');
+  h1.tabIndex = -1;
+  narrative.append(
+    eyebrow,
+    h1,
+    el('p', 'Die Adresse in der Blechdose', 'subtitle'),
+    el('p', '„Glaubst du, Tante Helene lebt noch?“', 'pullquote'),
+    el(
+      'p',
+      'Köln, 1944. Paul wartet auf eine Antwort. Dir bleiben eine ältere Postkarte, eine Adresse und die Blechdose, in der eure Mutter beides aufgehoben hat.',
+      'lead',
+    ),
+  );
+  if (!state) {
+    const form = el('form', null, 'start-form');
+    const label = el('label', 'Wie heißt Pauls Schwester?');
+    label.htmlFor = 'name';
+    const line = el('div', null, 'form-line');
+    const input = el('input');
+    input.id = 'name';
+    input.name = 'name';
+    input.value = 'Hilde';
+    input.maxLength = 40;
+    input.autocomplete = 'off';
+    const b = el('button', 'Die Blechdose öffnen', 'primary');
+    b.type = 'submit';
+    b.append(icon('arrow'));
+    line.append(input, b);
+    form.append(label, line);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      state = fresh(input.value.trim() || 'Hilde');
+      onCover = false;
+      persist();
+      render(true);
+    });
+    narrative.append(form);
+  } else {
+    const b = btn(
+      SZENEN[state.scene].ending ? 'Zum Schluss zurückkehren' : 'Suche fortsetzen',
+      'primary',
+      () => {
+        onCover = false;
+        render(true);
+      },
+    );
+    b.append(icon('arrow'));
+    narrative.append(el('p', state.name + ' Lenz · ' + SZENEN[state.scene].date, 'resume-name'), b);
+  }
+  const meta = el('div', null, 'meta');
+  meta.append(labeledIcon('Köln am Rhein', 'pin'), labeledIcon('1944–1949', 'clock'));
+  narrative.append(meta);
+  const art = el('div', null, 'hero-art');
+  const frame = el('figure', null, 'cover-print');
+  frame.append(picture('geschwister-1944'), el('figcaption', 'Köln, im Herbst 1944'));
+  const slip = el('div', null, 'stamp');
+  slip.setAttribute('aria-hidden', 'true');
+  slip.append(el('span', 'KÖLN AM RHEIN'), el('b', '1944'), el('small', '★'));
+  art.append(frame, slip);
+  hero.append(narrative, art);
+  game.append(hero, desk());
+  if (hasOld) game.append(legacy());
+}
+function currentRoute() {
+  const list = visited();
+  return list.includes('nStart')
+    ? 'Die ehemaligen Nachbarn'
+    : list.includes('aStart')
+      ? 'Der Weg über die Suchstelle'
+      : 'Die Adresse in der Blechdose';
+}
+function familyText(s) {
+  const block = el('div', null, 'scene-text');
+  for (const [i, p] of s.paragraphs.entries()) {
+    if (s.mail && i === s.mail.start) {
+      const sheet = el('section', null, 'incoming-letter');
+      sheet.append(el('div', s.mail.caption, 'letter-label'));
+      const to = el('p', state.name + ' Lenz · Im Hof 12, Köln', 'letter-to');
+      to.prepend(icon('letter'));
+      sheet.append(to);
+      for (const line of s.paragraphs.slice(i, s.mail.end + 1)) sheet.append(el('p', fmt(line), 'mail-body'));
+      block.append(sheet);
+    } else if (!s.mail || i < s.mail.start || i > s.mail.end) block.append(el('p', fmt(p), 'narrative'));
+  }
+  return block;
+}
+function scene() {
+  const s = SZENEN[state.scene];
+  const trail = el('div', null, 'scene-top');
+  const crumbs = el('div', null, 'crumbs');
+  crumbs.append(
+    btn('Trümmerjahre', 'text-button', () => {
+      onCover = true;
+      render(true);
+    }),
+    icon('chevron'),
+    el('span', currentRoute()),
+  );
+  trail.append(crumbs, btn('Dossier öffnen', 'top-dossier', dossier));
+  const layout = el('div', null, 'scene-layout');
+  const article = el('article', null, 'story-content');
+  const eyebrow = el('p', null, 'eyebrow');
+  eyebrow.append(el('span', null, 'rule'), document.createTextNode(s.date + ' · ' + s.place));
+  const h1 = el('h1', s.title);
+  h1.tabIndex = -1;
+  article.append(eyebrow, h1);
+  article.append(familyText(s));
+  if (s.task) {
+    const modules = { ...window.Stadt, ...window.Dokumente };
+    article.append(
+      modules[s.task]({
+        name: state.name,
+        scene: state.scene,
+        draft: state.draft,
+        save(draft) {
+          state.draft = draft;
+          persist();
+        },
+        done(result, letter) {
+          visit(s.next, result, letter);
+        },
+      }),
+    );
+  } else if (s.ending) {
+    const actions = el('div', null, 'choices');
+    actions.append(
+      btn('Die Suchmappe durchsehen', 'choice', dossier),
+      btn('Den anderen Weg spielen', 'primary', otherRoute),
+    );
+    article.append(actions);
+  } else {
+    const actions = el('div', null, 'choices');
+    for (const choice of choices(s, state.path)) {
+      const b = btn(fmt(choice.label), 'choice', () => visit(choice.to));
+      b.dataset.to = choice.to;
+      b.append(icon('arrow'));
+      actions.append(b);
+    }
+    article.append(actions);
+  }
+  if (s.sources?.length) {
+    const historical = btn('Historische Belege zu dieser Szene', 'source-button', () => sources(s.sources));
+    historical.prepend(icon('book'));
+    article.append(historical);
+  }
+  const sidebar = el('aside', null, 'scene-side');
+  const fig = el('figure', null, 'scene-plate');
+  const imageBtn = btn('', 'art-button', () =>
+    modal(
+      s.title,
+      picture(s.image, 'large-image'),
+      el('p', names[s.image] || 'Gezeichnete Spielszene.', 'empty'),
+    ),
+  );
+  imageBtn.setAttribute('aria-label', 'Szenenbild vergrößern');
+  imageBtn.append(picture(s.image), icon('glass'));
+  fig.append(imageBtn, el('figcaption', s.date + ' · ' + s.place));
+  const box = el('div', null, 'side-file');
+  box.append(el('h2', 'Auf dem Familientisch'));
+  for (const [label, id, fn] of [
+    ['Blechdose betrachten', 'tin', () => objectView('dose')],
+    ['Hofansichten vergleichen', 'map', () => objectView('hof')],
+    ['Dossier · ' + notes().length + ' Einträge', 'dossier', dossier],
+  ]) {
+    const b = btn(label, 'side-action', fn);
+    b.prepend(icon(id));
+    b.append(icon('chevron'));
+    box.append(b);
+  }
+  sidebar.append(fig, box);
+  layout.append(article, sidebar);
+  game.append(trail, layout);
+}
 function render(focus = false) {
   game.replaceChildren();
-  const layout = element('div','','layout');
-  const body = element('article');
-  let art = 0;
-  let title;
-  let chapter;
-  if (view === 'cover') {
-    art = story.coverArt;
-    layout.classList.add('hero');
-    title = heading('h1',story.title);
-    body.append(element('p',story.period,'kicker'),title,element('p',story.subtitle,'subtitle'),
-      element('p',story.intro,'copy'),element('p',story.goal,'role'),button('Spiel beginnen →','primary',()=>go('scene')));
-  } else if (view === 'ending') {
-    art = story.endArt;
-    const ending = story.endings[currentKey()];
-    title = heading('h1', ending.title);
-    body.append(element('p',story.title + ' · Epilog','kicker'),title,element('p',ending.text,'copy'));
-    for (const item of history) {
-      const echo = story.afterword?.[item.scene + ':' + item.pick];
-      if (echo) body.append(element('p',echo,'context'));
-    }
-    const log = element('details');
-    log.append(element('summary','Deinen Weg nachlesen'),journal());
-    body.append(log,button('Anderen Weg spielen →','primary',()=>{history=[]; earlierEdition=false; go('scene');}));
-  } else {
-    const key = currentKey();
-    const scene = story.scenes[key];
-    chapter = earlierEdition && scene.chapter > 11 ? scene.chapter-8 : scene.chapter;
-    game.append(toolbar(chapter));
-    art = scene.art;
-    title = heading('h1',scene.title);
-    body.append(element('p','Kapitel ' + chapter + ' / ' + chapterCount() + ' · ' + scene.place,'kicker'),title);
-    if (!earlierEdition) barTitle(body, title, chapter);
-    const memory = recall(scene);
-    if (memory) {
-      const previous = element('aside','','memory');
-      previous.append(element('small','Aus deinem Spielweg'),element('p',memory));
-      body.append(previous);
-    }
-    body.append(element('p',(earlierEdition && scene.previousText) || scene.text,'copy'));
-    if (view === 'scene') {
-      scene.choices.forEach((choice,pick)=>{
-        if (!available(choice,history)) return;
-        const option = button(choice.label,'choice',()=>{
-          history.push({scene:key,pick});
-          go(choice.immediateEnd ? 'ending' : choice.immediate ? 'scene' : 'result');
-        });
-        if (choice.requires) option.title = 'Durch deine frühere Entscheidung verfügbar';
-        const arrow = element('span','→','arrow');
-        arrow.setAttribute('aria-hidden','true');
-        option.append(arrow);
-        body.append(option);
-      });
-    } else {
-      const chosen = scene.choices[history.at(-1).pick];
-      const result = element('div','','result');
-      const motif = element('span','','outcome-object');
-      motif.setAttribute('aria-hidden','true');
-      result.append(motif,element('strong',chosen.label),element('p',chosen.result));
-      const isEnd = Boolean(story.endings[destination(chosen,history)]);
-      body.append(result,button(isEnd?'Zum Epilog →':'Weiter →','primary',()=>go(isEnd?'ending':'scene')));
-    }
-    const note = element('details');
-    note.append(element('summary','Historischer Hintergrund'),element('p',scene.note));
-    body.append(note);
+  game.dataset.scene = onCover ? 'cover' : state.scene;
+  if (onCover) cover();
+  else scene();
+  if (storageNote) {
+    const note = el('p', storageNote, 'save-note');
+    note.setAttribute('role', 'status');
+    game.prepend(note);
   }
-  layout.dataset.stage = view;
-  if (chapter && chapter !== previousChapter) layout.classList.add('chapter-arrival');
-  previousChapter = chapter;
-  layout.append(plate(art, view === 'scene'),body);
-  game.append(layout);
   if (focus) {
-    window.scrollTo(0,0);
-    const target = view === 'result' ? body.querySelector('.result') : title;
-    target.tabIndex = -1;
-    target.focus({preventScroll:true});
-    if (view === 'result') target.scrollIntoView({block:'nearest'});
+    window.scrollTo(0, 0);
+    game.querySelector('h1')?.focus({ preventScroll: true });
   }
+  document.title = (onCover ? 'Die Adresse in der Blechdose' : SZENEN[state.scene].title) + ' · Trümmerjahre';
 }
-
-document.querySelector('#sources').addEventListener('click',showSources);
-panel.querySelector('.close').addEventListener('click',()=>panel.close());
+document.querySelector('#home').onclick = () => {
+  onCover = true;
+  render(true);
+};
+document.querySelector('#spielNav').onclick = () => {
+  onCover = !state;
+  render(true);
+};
+document.querySelector('#dossierNav').onclick = dossier;
+document.querySelector('#quellenNav').onclick = () => sources();
+panel.querySelector('.close').onclick = () => panel.close();
+panel.addEventListener('click', (event) => {
+  if (event.target === panel && !event.target.closest('#panelBody')) {
+    const r = panel.getBoundingClientRect();
+    if (
+      event.clientX < r.left ||
+      event.clientX > r.right ||
+      event.clientY < r.top ||
+      event.clientY > r.bottom
+    )
+      panel.close();
+  }
+});
 restore();
 render();

@@ -1,14 +1,50 @@
 <!doctype html>
 <html lang="de">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183e42">
-<title>Trümmerjahre · PyTales</title>
-<link rel="stylesheet" href="styles.css">
-<script src="story.js" defer></script><script src="spiel.js" defer></script>
-</head>
-<body style="--accent:#5a5144;--foil:#eac390">
-<header><div class="mast"><span class="mark" aria-hidden="true">✣</span> PyTales <span class="division">Geschichtsspiele</span></div><button class="quiet" id="sources">Quellen &amp; Spielwelt</button></header>
-<main id="game"></main>
-<dialog id="panel" aria-labelledby="panelTitle"><button class="quiet close" autofocus>Schließen</button><h2 id="panelTitle"></h2><div id="panelBody"></div></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#253c36" />
+    <meta
+      name="description"
+      content="Köln, 1944. Eine alte Postkarte führt zwei Geschwister auf die Suche nach ihrer Tante. Ein historisches Suchspiel von PyTales."
+    />
+    <title>Trümmerjahre · Die Adresse in der Blechdose</title>
+    <link rel="icon" href="bilder/buch.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="stadt.css" />
+    <link rel="stylesheet" href="dokumente.css" />
+    <script defer src="quellen.js"></script>
+    <script defer src="nachbarn.js"></script>
+    <script defer src="akten.js"></script>
+    <script defer src="geschichte.js"></script>
+    <script defer src="stadt.js"></script>
+    <script defer src="dokumente.js"></script>
+    <script defer src="spiel.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#game">Zum Spielinhalt</a>
+    <header class="topbar">
+      <div class="topinner">
+        <button class="brand" id="home" aria-label="PyTales – zur Spielübersicht">
+          <img src="bilder/buch.svg" width="31" height="31" alt="" />PyTales
+        </button>
+        <span class="imprint">Geschichtsspiele</span>
+        <nav aria-label="Spielnavigation">
+          <button id="spielNav" aria-current="page">Spiel</button><button id="dossierNav">Dossier</button
+          ><button id="quellenNav">Quellen</button>
+        </nav>
+      </div>
+    </header>
+    <main id="game" tabindex="-1"></main>
+    <footer class="foot"><span>PyTales · Geschichtsspiele</span><span>Köln, 1944–1949</span></footer>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="panelbar">
+        <span class="folio">TRÜMMERJAHRE</span
+        ><button class="close" aria-label="Fenster schließen" autofocus>Schließen ×</button>
+      </div>
+      <h2 id="panelTitle"></h2>
+      <div id="panelBody"></div>
+    </dialog>
+    <noscript>Für dieses interaktive Suchspiel muss JavaScript eingeschaltet sein.</noscript>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+@font-face {
+  font-family: Kartenhand;
+  src: url('schriften/la-belle-aurore-latin-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.stadt-werk {
+  --stadt-ink: #292f2b;
+  --stadt-green: #31574b;
+  --stadt-hair: #bcaf98;
+  --stadt-pale: #eee5d3;
+  color: var(--stadt-ink);
+  background: #f7f1e4;
+  border: 1px solid var(--stadt-hair);
+  border-radius: 0.35rem;
+  padding: clamp(0.85rem, 3.2vw, 1.65rem);
+  margin: 1.2rem 0;
+  min-width: 0;
+  text-align: left;
+}
+.stadt-werk *,
+.stadt-werk *::before,
+.stadt-werk *::after {
+  box-sizing: border-box;
+}
+.stadt-werk p {
+  color: inherit;
+}
+.stadt-werk .stadt-note,
+.stadt-werk .stadt-selection,
+.stadt-werk .stadt-credit,
+.stadt-werk figcaption {
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.015em;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.stadt-werk .stadt-note {
+  margin: 0;
+  font-size: 0.79rem;
+}
+.stadt-werk .stadt-hand {
+  font:
+    400 clamp(1.95rem, 6vw, 2.8rem)/1.25 Kartenhand,
+    cursive;
+  color: #664c39;
+  margin: 0.25rem 0 0.45rem;
+}
+.stadt-werk .stadt-intro {
+  font-size: 1.03rem;
+  line-height: 1.53;
+  margin: 0 0 1rem;
+}
+.stadt-werk .stadt-credit {
+  margin: 0.55rem 0 0.95rem;
+  font-size: 0.79rem;
+  color: #665e51;
+}
+.stadt-werk button {
+  cursor: pointer;
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.stadt-werk button:focus-visible,
+.stadt-werk input:focus-visible,
+.stadt-werk summary:focus-visible {
+  outline: 3px solid #935222;
+  outline-offset: 3px;
+  position: relative;
+  z-index: 1;
+}
+.stadt-tabs,
+.stadt-move,
+.stadt-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.stadt-werk .stadt-tab,
+.stadt-werk .stadt-control,
+.stadt-werk .stadt-primary {
+  appearance: none;
+  padding: 0.55rem 0.95rem;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #958b77;
+  border-radius: 0.25rem;
+  background: #fffaf0;
+  color: #344339;
+  box-shadow: none;
+  font:
+    600 0.91rem/1.26 system-ui,
+    sans-serif;
+}
+.stadt-werk .stadt-tab[aria-pressed='true'],
+.stadt-werk .stadt-primary {
+  background: var(--stadt-green);
+  border-color: var(--stadt-green);
+  color: #fff;
+}
+.stadt-werk .stadt-control:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+.stadt-tabs {
+  margin-bottom: 0.65rem;
+}
+.stadt-werk .stadt-photo,
+.stadt-werk .stadt-scrap {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ddd0b6;
+  width: 100%;
+}
+.stadt-werk .stadt-photo img,
+.stadt-werk .stadt-scrap img,
+.stadt-werk .stadt-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  margin: 0;
+}
+.stadt-werk .stadt-photo-note {
+  position: absolute;
+  left: 0.55rem;
+  bottom: 0.55rem;
+  top: auto;
+  right: auto;
+  margin: 0;
+  padding: 0.25rem 0.55rem;
+  background: #f7eedb;
+  color: #282e27;
+  border: 1px solid #786e5b;
+  border-radius: 1px;
+  font-size: 0.78rem;
+}
+.stadt-marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 0.45rem;
+  padding: 0;
+  margin: 1.25rem 0 0.65rem;
+  border: 0;
+  min-width: 0;
+}
+.stadt-marks legend {
+  margin-bottom: 0.64rem;
+  padding: 0;
+  color: var(--stadt-ink);
+  font-weight: 700;
+}
+.stadt-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.52rem 0.68rem;
+  border: 1px solid var(--stadt-hair);
+  border-radius: 0.2rem;
+  background: #fffaef;
+  font:
+    500 0.9rem/1.35 system-ui,
+    sans-serif;
+}
+.stadt-mark:has(input:checked) {
+  background: #e0eadc;
+  border-color: var(--stadt-green);
+}
+.stadt-mark input[type='checkbox'] {
+  width: 1.12rem;
+  height: 1.12rem;
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--stadt-green);
+}
+.stadt-werk .stadt-feedback {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  margin: 0.9rem 0;
+  color: #644a2d;
+}
+.stadt-werk .stadt-feedback:empty {
+  margin: 0.7rem 0 0;
+}
+.stadt-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  background: #a89c83;
+}
+.stadt-werk .stadt-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 0;
+  background: #eadfc7;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #3a3b2e;
+}
+.stadt-tile .stadt-tile-name {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 0.4rem 0.1rem;
+  font:
+    600 clamp(0.76rem, 2.7vw, 0.87rem)/1.3 system-ui,
+    sans-serif;
+}
+.stadt-tile[aria-pressed='true'] .stadt-tile-name {
+  background: var(--stadt-green);
+  color: white;
+}
+.stadt-werk .stadt-selection {
+  font-size: 0.84rem;
+  margin: 0.65rem 0 0.4rem;
+}
+.stadt-werk .stadt-move {
+  margin-bottom: 0.85rem;
+}
+.stadt-werk .stadt-scrap {
+  max-width: 24rem;
+  margin: 0.85rem 0 0.4rem;
+  border: 1px solid var(--stadt-hair);
+  background: #eadfc7;
+}
+.stadt-werk .stadt-scrap figcaption {
+  position: static;
+  display: block;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  color: #514d40;
+  background: #efe5cf;
+}
+.stadt-werk .stadt-description {
+  margin: 0.5rem 0;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.stadt-werk .stadt-description summary {
+  display: list-item;
+  padding: 0.68rem 0;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.91rem;
+  font-weight: 650;
+  color: var(--stadt-green);
+}
+.stadt-werk .stadt-description p {
+  margin: 0.2rem 0 0.75rem;
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+@media (hover: hover) {
+  .stadt-werk .stadt-control:hover:not(:disabled),
+  .stadt-werk .stadt-tab:hover:not([aria-pressed='true']),
+  .stadt-mark:hover {
+    border-color: var(--stadt-green);
+    background: #e9ebdc;
+  }
+  .stadt-werk .stadt-primary:hover {
+    background: #234337;
+  }
+}

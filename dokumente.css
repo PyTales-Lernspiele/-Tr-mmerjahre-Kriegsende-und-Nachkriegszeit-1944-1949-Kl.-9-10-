@@ -1,0 +1,309 @@
+.dok-object {
+  --dok-ink: #332f27;
+  --dok-rule: #a79b84;
+  --dok-green: #274c40;
+  min-width: 0;
+  margin-block: 1.25rem 1rem;
+  color: var(--dok-ink);
+}
+.dok-object * {
+  box-sizing: border-box;
+}
+.dok-object .dok-tin {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 0.75rem;
+  border: 1px solid #61584b;
+}
+.dok-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--dok-rule);
+  border-radius: 2px;
+  padding: 0.6rem 0.9rem;
+  background: #fbf8ed;
+  color: var(--dok-green);
+  font:
+    600 0.93rem/1.35 system-ui,
+    sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+.dok-button:hover:enabled,
+.dok-button[aria-pressed='true'] {
+  background: #e6e9dc;
+  border-color: var(--dok-green);
+}
+.dok-button.dok-solid {
+  background: var(--dok-green);
+  border-color: var(--dok-green);
+  color: #fffdf4;
+}
+.dok-button.dok-solid:hover {
+  background: #1b3c32;
+}
+.dok-button:disabled {
+  opacity: 0.63;
+  cursor: default;
+}
+.dok-object :is(button, input, textarea, summary):focus-visible {
+  outline: 3px solid #94600b;
+  outline-offset: 3px;
+}
+.dok-card,
+.dok-letter {
+  position: relative;
+  min-width: 0;
+  margin: 0.4rem 0 0.5rem;
+  border: 1px solid #beac86;
+  box-shadow: 0.14rem 0.25rem 0.4rem #46341826;
+  background:
+    linear-gradient(98deg, #ab835220, transparent 9%, #fff8df55 49%, #c1a47724 77%, #ae8b4f29), #f1e4c4;
+  color: var(--dok-ink);
+}
+.dok-card {
+  padding: clamp(0.85rem, 3vw, 1.8rem);
+  transform: rotate(-0.45deg);
+}
+.dok-view {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #9a8b73;
+  filter: sepia(0.14);
+}
+.dok-front-title,
+.dok-writing,
+.dok-recipient,
+.dok-signature,
+.dok-zoom-schrift {
+  font-family: Kartenhand, 'URW Chancery L', 'Brush Script MT', Georgia, cursive;
+}
+.dok-front-title {
+  margin: 0.5rem 0 -0.3rem;
+  text-align: right;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+}
+.dok-card.dok-back {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  padding-bottom: 0.7rem;
+}
+.dok-writing,
+.dok-recipient {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.dok-written-date {
+  margin-bottom: 0.2rem;
+  font-size: 0.85em;
+}
+.dok-writing {
+  padding-right: 0.9rem;
+}
+.dok-sign {
+  margin-left: 0.5rem;
+}
+.dok-recipient {
+  border-left: 1px solid #877955aa;
+  padding-left: 0.9rem;
+  justify-content: center;
+}
+.dok-print,
+.dok-sender,
+.dok-credit,
+.dok-label {
+  font:
+    600 0.78rem/1.45 system-ui,
+    sans-serif;
+  letter-spacing: 0.025em;
+}
+.dok-recipient .dok-print {
+  color: #635b4c;
+  font-weight: 400;
+}
+.dok-postmark {
+  align-self: flex-end;
+  display: grid;
+  place-content: center;
+  width: 3.85rem;
+  min-height: 3.85rem;
+  border: 3px double #6f5a4f;
+  border-radius: 50%;
+  color: #66544a;
+  white-space: pre-line;
+  text-align: center;
+  font:
+    600 0.75rem/1.25 'Courier New',
+    monospace;
+  letter-spacing: 0.05em;
+  transform: rotate(-12deg);
+}
+.dok-sender {
+  grid-column: 1 / -1;
+  margin-top: 0.9rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid #aa997477;
+  font-weight: 500;
+}
+.dok-object .dok-credit {
+  margin: 0.5rem 0 0.8rem;
+  color: #635b4e;
+  font-weight: 500;
+}
+.dok-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 1rem 0 0.35rem;
+}
+.dok-tools .dok-label {
+  flex-basis: 100%;
+  margin: 0 0 0.14rem;
+}
+.dok-zoom {
+  margin: 0.65rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px dashed #aa9775;
+  background: #f5ebd2;
+  white-space: pre-line;
+  font-size: 1.3rem;
+}
+.dok-zoom.dok-zoom-schrift {
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  line-height: 1.25;
+}
+.dok-zoom-stempel {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.dok-object .dok-question {
+  display: block;
+  margin: 1.1rem 0 0.55rem;
+  color: var(--dok-ink);
+  font:
+    600 1.05rem/1.5 Georgia,
+    serif;
+}
+.dok-object :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0.25rem 0;
+  border: 1px solid var(--dok-rule);
+  border-radius: 2px;
+  padding: 0.55rem 0.65rem;
+  color: var(--dok-ink);
+  background: #fffdf7;
+  font:
+    1rem/1.55 system-ui,
+    sans-serif;
+}
+.dok-object .dok-help {
+  margin: 0.5rem 0;
+  border: 0;
+  padding: 0;
+  font:
+    0.9rem/1.5 system-ui,
+    sans-serif;
+}
+.dok-help summary {
+  color: var(--dok-green);
+  min-height: 44px;
+  padding: 0.65rem 0;
+  cursor: pointer;
+}
+.dok-help p {
+  margin: 0 0 0.65rem;
+}
+.dok-object .dok-feedback {
+  margin: 0.55rem 0;
+  color: #534738;
+  font:
+    0.9rem/1.5 system-ui,
+    sans-serif;
+}
+.dok-feedback:empty {
+  display: none;
+}
+.dok-button.dok-verdict {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  margin: 0.35rem 0;
+}
+.dok-letter {
+  padding: clamp(1rem, 3vw, 2rem);
+  background-color: #f5eedb;
+}
+.dok-letter .dok-addressee,
+.dok-letter .dok-return {
+  margin: 0.2rem 0 0.8rem;
+  font:
+    0.85rem/1.45 'Courier New',
+    monospace;
+}
+.dok-letter .dok-addressee {
+  border-bottom: 1px solid #a79881;
+  padding-bottom: 0.65rem;
+}
+.dok-letter .dok-greeting {
+  margin: 0.75rem 0 0.5rem;
+  font:
+    1.15rem/1.4 Georgia,
+    serif;
+}
+.dok-letter textarea {
+  resize: vertical;
+  min-height: 9.5em;
+  font-family: Georgia, serif;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(1.55em - 1px),
+      #b1aa8d35 calc(1.55em - 1px) 1.55em
+    ),
+    #fffaf0;
+  background-position: 0.6rem 0.6rem;
+}
+.dok-letter .dok-signature {
+  margin: 0.5rem 0;
+  font-size: 1.8rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.dok-letter .dok-return {
+  margin: 0;
+  color: #554f43;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 440px) {
+  .dok-card {
+    padding: 0.7rem;
+  }
+  .dok-back .dok-writing {
+    padding-right: 0.5rem;
+  }
+  .dok-back .dok-recipient {
+    padding-left: 0.5rem;
+  }
+  .dok-tools .dok-button {
+    padding-inline: 0.62rem;
+  }
+}
