@@ -2,13 +2,23 @@ const story = {
   "title": "Trümmerjahre",
   "subtitle": "Die Adresse in der Blechdose",
   "period": "Köln · 1944–1949",
-  "role": "Als Hilde suchst du deine Tante und hilfst deinem Bruder Paul, wieder zur Schule zu gehen. Was lässt sich aus einem Stempel, einer Suchkarte oder einer Erinnerung erfahren?",
-  "intro": "Köln, Herbst 1944. Du bist Hilde, sechzehn. Nach einer Bombennacht ist euer Haus beschädigt. Deine Mutter braucht Medikamente, dein Bruder Paul seine Schule. In einer Blechdose bewahrst du den letzten Brief eurer Tante auf.",
+  "role": "Köln · 1944–1949 · Eine spielbare historische Erzählung",
+  "intro": "Paul fragt immer wieder, ob seine Tante noch lebt. Hilde besitzt eine Karte von ihr, doch der Stempel ist älter als die letzte Bombennacht. Vier Jahre lang begleitet die Blechdose die Geschwister. Erst ein Brief aus der Hand der Tante kann die Frage beantworten.",
   "images": [
     "Ein beschädigter Bahnhof in Köln.",
     "Menschen räumen Trümmer aus einer Straße.",
     "Unterricht in einem provisorischen Schulraum.",
-    "Ein wieder geöffnetes Geschäft."
+    "Ein wieder geöffnetes Geschäft.",
+    "Helferinnen mit Suchkarten.",
+    "Ein beschädigtes Straßenschild.",
+    "Eine Frau übergibt eine Nachricht.",
+    "Kinder beim ersten Unterricht.",
+    "Arbeiten am Fenster einer Behelfsstube.",
+    "Unterwegs mit Schulsachen im beschädigten Viertel.",
+    "Hilde untersucht eine Karte aus der Blechdose.",
+    "Hilde hört im Suchbüro einer älteren Frau zu.",
+    "Paul übt mit der Schiefertafel.",
+    "Eine Nachricht an einem wiederhergerichteten Fenster."
   ],
   "sources": [
     [
@@ -71,7 +81,7 @@ const story = {
       "chapter": 1,
       "place": "Köln",
       "title": "Die andere Rheinseite",
-      "art": 0,
+      "art": 10,
       "text": "Köln, Herbst 1944. Du bist Hilde, sechzehn. Nach einer Bombennacht ist euer Haus beschädigt. Deine Mutter braucht Medikamente, dein Bruder Paul seine Schule. In einer Blechdose bewahrst du den letzten Brief eurer Tante auf.",
       "note": "Die nationalsozialistische Führung setzte den Krieg trotz absehbarer Niederlage fort. Luftangriffe zerstörten große Teile Kölns.",
       "choices": [
@@ -166,12 +176,14 @@ const story = {
         {
           "label": "Die Adressen abgleichen",
           "result": "Die Suche nach Personen bestimmt deine nächsten Monate.",
-          "target": "weg-3"
+          "target": "bogen-0-0",
+          "previousTarget": "weg-3"
         },
         {
           "label": "Mit den Familien sprechen",
           "result": "Du lernst, wie man nachfragt, ohne falsche Hoffnung zu wecken.",
-          "target": "weg-3"
+          "target": "bogen-0-0",
+          "previousTarget": "weg-3"
         }
       ],
       "recalls": {}
@@ -187,12 +199,14 @@ const story = {
         {
           "label": "Schreibmaterial sammeln",
           "result": "Du bleibst bei Paul und der kleinen Schulstube.",
-          "target": "weg-6"
+          "target": "bogen-1-0",
+          "previousTarget": "weg-6"
         },
         {
           "label": "Verfügbare Räume prüfen",
           "result": "Ein Hinterzimmer wird dein erster Arbeitsort für den Unterricht.",
-          "target": "weg-6"
+          "target": "bogen-1-0",
+          "previousTarget": "weg-6"
         }
       ],
       "recalls": {}
@@ -221,7 +235,7 @@ const story = {
       "recalls": {}
     },
     "weg-3-0": {
-      "chapter": 4,
+      "chapter": 12,
       "place": "Zwei Karten, ein Name",
       "title": "Die Geburtsdaten vergleichen",
       "art": 1,
@@ -242,7 +256,7 @@ const story = {
       "recalls": {}
     },
     "weg-3-1": {
-      "chapter": 4,
+      "chapter": 12,
       "place": "Zwei Karten, ein Name",
       "title": "Die letzte Arbeitsstelle prüfen",
       "art": 1,
@@ -263,11 +277,11 @@ const story = {
       "recalls": {}
     },
     "weg-3": {
-      "chapter": 4,
+      "chapter": 12,
       "place": "Köln",
       "title": "Zwei Karten, ein Name",
       "art": 1,
-      "text": "Sommer 1945. Zwei Suchkarten tragen denselben Familiennamen. Die jüngere Person hat zuletzt in einer Fabrik gearbeitet. Niemand weiß, ob beide zur selben Familie gehören.",
+      "text": "Im Sommer kommen neue Meldungen herein. Am ähnlichen Straßennamen habt ihr erlebt, welche Hoffnung eine Übereinstimmung wecken kann. Jetzt geschieht dasselbe mit einem Familiennamen. Die ältere Suchkarte nennt eine Fabrik als letzten Ort. Die jüngere nennt denselben Nachnamen, mehr nicht.",
       "note": "Millionen Menschen waren durch Krieg, Evakuierung, Verschleppung und Flucht getrennt. Namensgleichheit bewies keine Verwandtschaft.",
       "choices": [
         {
@@ -283,10 +297,14 @@ const story = {
           "immediate": true
         }
       ],
-      "recalls": {}
+      "recalls": {
+        "bogen-0-10:0": "Beim nächsten Hinweis könnt ihr neue und schon geprüfte Orte unterscheiden.",
+        "bogen-0-10:1": "Die Suche läuft auch dann weiter, wenn du deiner Familie zu Hause helfen musst."
+      },
+      "previousText": "Sommer 1945. Zwei Suchkarten tragen denselben Familiennamen. Die jüngere Person hat zuletzt in einer Fabrik gearbeitet. Niemand weiß, ob beide zur selben Familie gehören."
     },
     "weg-4-0": {
-      "chapter": 5,
+      "chapter": 13,
       "place": "Der Heimkehrer an der Tür",
       "title": "Mit dem Mann die Route zeichnen",
       "art": 0,
@@ -307,7 +325,7 @@ const story = {
       "recalls": {}
     },
     "weg-4-1": {
-      "chapter": 5,
+      "chapter": 13,
       "place": "Der Heimkehrer an der Tür",
       "title": "Mit Mutter den Zettel lesen",
       "art": 0,
@@ -328,11 +346,11 @@ const story = {
       "recalls": {}
     },
     "weg-4": {
-      "chapter": 5,
+      "chapter": 13,
       "place": "Köln",
       "title": "Der Heimkehrer an der Tür",
       "art": 0,
-      "text": "Ein Mann erkennt auf eurem Suchzettel eine Straße. Er sei dort vorbeigekommen, sagt er, aber schon vor Monaten. Mutter hört nur das Wort „gesehen“.",
+      "text": "Der Suchzettel aus der Blechdose hat einen Menschen an eure Tür geführt. Was er gesehen hat und was eure Mutter hofft, sind zwei verschiedene Dinge. Der Mann erinnert sich an eine Brücke, aber an keine Hausnummer. Mutter hört, wie er den alten Straßennamen sagt.",
       "note": "Suchdienste unterschieden zwischen bestätigten Lebenszeichen und Berichten Dritter. Gewissheit blieb für viele Familien jahrelang aus.",
       "choices": [
         {
@@ -348,10 +366,11 @@ const story = {
           "immediate": true
         }
       ],
-      "recalls": {}
+      "recalls": {},
+      "previousText": "Ein Mann erkennt auf eurem Suchzettel eine Straße. Er sei dort vorbeigekommen, sagt er, aber schon vor Monaten. Mutter hört nur das Wort „gesehen“."
     },
     "weg-5-0": {
-      "chapter": 6,
+      "chapter": 14,
       "place": "Eine Adresse mit neuem Namen",
       "title": "Die Bewohner fragen",
       "art": 1,
@@ -372,7 +391,7 @@ const story = {
       "recalls": {}
     },
     "weg-5-1": {
-      "chapter": 6,
+      "chapter": 14,
       "place": "Eine Adresse mit neuem Namen",
       "title": "Das Amt aufsuchen",
       "art": 1,
@@ -393,11 +412,11 @@ const story = {
       "recalls": {}
     },
     "weg-5": {
-      "chapter": 6,
+      "chapter": 14,
       "place": "Köln",
       "title": "Eine Adresse mit neuem Namen",
       "art": 1,
-      "text": "1947. Ein Umschlag kommt zurück. Der Straßenname der Tante wurde geändert, das alte Haus steht teilweise noch. Vor dem Eingang hat eine neue Familie ihren Namen angebracht.",
+      "text": "1947 kommt eure eigene Anfrage als unzustellbar zurück. Diesmal führt die Spur zu einem geänderten Straßennamen; eure früheren Erfahrungen können euch einen zweiten falschen Schluss ersparen. Am neuen Türschild steht eine andere Familie. Das alte Haus ist auf dem Papier leichter wiederzufinden als in der Straße.",
       "note": "Umbenennungen, zerstörte Wohnungen und die Aufnahme von Geflüchteten veränderten Adressen und Nachbarschaften.",
       "choices": [
         {
@@ -418,10 +437,11 @@ const story = {
         "weg-3-0:1": "Ein Detail trennt zwei ähnlich klingende Lebensgeschichten.",
         "weg-3-1:0": "Sie kann ihr Anliegen in eigenen Worten eintragen.",
         "weg-3-1:1": "Sie gibt nur die Auskunft, die sie selbst weitergeben möchte."
-      }
+      },
+      "previousText": "1947. Ein Umschlag kommt zurück. Der Straßenname der Tante wurde geändert, das alte Haus steht teilweise noch. Vor dem Eingang hat eine neue Familie ihren Namen angebracht."
     },
     "weg-6-0": {
-      "chapter": 4,
+      "chapter": 12,
       "place": "Ein Zimmer ohne Fenster",
       "title": "Die Tische ausprobieren",
       "art": 2,
@@ -442,7 +462,7 @@ const story = {
       "recalls": {}
     },
     "weg-6-1": {
-      "chapter": 4,
+      "chapter": 12,
       "place": "Ein Zimmer ohne Fenster",
       "title": "Aus alten Bögen Hefte machen",
       "art": 2,
@@ -463,11 +483,11 @@ const story = {
       "recalls": {}
     },
     "weg-6": {
-      "chapter": 4,
+      "chapter": 12,
       "place": "Köln",
       "title": "Ein Zimmer ohne Fenster",
       "art": 2,
-      "text": "Sommer 1945. Die frühere Schule hat ein Loch im Dach. Eine Schneiderin bietet ein Zimmer an, solange der Stoffladen geschlossen bleibt. Paul möchte sofort anfangen.",
+      "text": "Sommer 1945. Paul hat endlich wieder regelmäßig Aufgaben. Die Gruppe wächst, und das Zimmer der Schneiderin reicht kaum noch. Sie bietet Stunden vor Ladenöffnung an; eine andere Familie hat einen zweiten Raum. Heute entscheidet sich, wie aus den ersten Treffen ein verlässlicher Stundenplan wird.",
       "note": "Unterricht begann regional zu unterschiedlichen Zeiten und unter Aufsicht der Besatzungsbehörden. Es fehlten Räume, Lehrmittel und Lehrkräfte.",
       "choices": [
         {
@@ -483,10 +503,14 @@ const story = {
           "immediate": true
         }
       ],
-      "recalls": {}
+      "recalls": {
+        "bogen-1-10:0": "Wenn die Tante nach Paul sucht, kann sie die Familie über die Schule erreichen.",
+        "bogen-1-10:1": "Die Nachricht über das Klassenzimmer wandert von Familie zu Familie."
+      },
+      "previousText": "Sommer 1945. Die frühere Schule hat ein Loch im Dach. Eine Schneiderin bietet ein Zimmer an, solange der Stoffladen geschlossen bleibt. Paul möchte sofort anfangen."
     },
     "weg-7-0": {
-      "chapter": 5,
+      "chapter": 13,
       "place": "Die erste Geschichtsstunde",
       "title": "Den Eintrag vorlesen",
       "art": 2,
@@ -507,7 +531,7 @@ const story = {
       "recalls": {}
     },
     "weg-7-1": {
-      "chapter": 5,
+      "chapter": 13,
       "place": "Die erste Geschichtsstunde",
       "title": "Mit der Lehrerin Material suchen",
       "art": 2,
@@ -528,11 +552,11 @@ const story = {
       "recalls": {}
     },
     "weg-7": {
-      "chapter": 5,
+      "chapter": 13,
       "place": "Köln",
       "title": "Die erste Geschichtsstunde",
       "art": 2,
-      "text": "Ein Kind fragt, wohin die jüdische Familie von gegenüber verschwunden ist. Niemand in der Klasse kennt die ganze Geschichte. Die Lehrerin bittet dich um das alte Adressbuch.",
+      "text": "Paul lernt, eine Frage aufzuschreiben. Ein anderes Kind fragt nach einer jüdischen Familie aus dem Viertel. Diese Frage nach NS-Verfolgung hat eine andere Vorgeschichte als die Suche nach der Tante. Im Adressbuch steht ein Laden, aber kein späteres Schicksal. Der Klasse eine Rückkehr zu versprechen wäre falsch.",
       "note": "Deportation und Ermordung jüdischer Menschen waren Teil der Shoah. Viele Überlebende konnten oder wollten nach 1945 nicht in ihre früheren Wohnungen zurückkehren.",
       "choices": [
         {
@@ -548,10 +572,11 @@ const story = {
           "immediate": true
         }
       ],
-      "recalls": {}
+      "recalls": {},
+      "previousText": "Ein Kind fragt, wohin die jüdische Familie von gegenüber verschwunden ist. Niemand in der Klasse kennt die ganze Geschichte. Die Lehrerin bittet dich um das alte Adressbuch."
     },
     "weg-8-0": {
-      "chapter": 6,
+      "chapter": 14,
       "place": "Kälte zwischen den Bänken",
       "title": "Eine gemeinsame Schicht planen",
       "art": 2,
@@ -572,7 +597,7 @@ const story = {
       "recalls": {}
     },
     "weg-8-1": {
-      "chapter": 6,
+      "chapter": 14,
       "place": "Kälte zwischen den Bänken",
       "title": "Die Küche als zweiten Ort nutzen",
       "art": 2,
@@ -593,11 +618,11 @@ const story = {
       "recalls": {}
     },
     "weg-8": {
-      "chapter": 6,
+      "chapter": 14,
       "place": "Köln",
       "title": "Kälte zwischen den Bänken",
       "art": 2,
-      "text": "Winter 1946/47. Die Tinte ist dick, die Kinder behalten die Mäntel an. Die Lehrerin kann einen Raum heizen oder in zwei Räumen kürzer unterrichten.",
+      "text": "Der Winter bringt den Unterricht, auf den Paul sich gerade verlassen konnte, wieder in Gefahr. Er will seine angefangene Karte unbedingt selbst beenden. Die Tinte wird dick und die Kinder behalten ihre Mäntel an. Für zwei geheizte Räume fehlt der Brennstoff.",
       "note": "Die Versorgungskrise des Winters 1946/47 verschärfte Hunger und Brennstoffmangel in vielen Städten.",
       "choices": [
         {
@@ -618,10 +643,11 @@ const story = {
         "weg-6-0:1": "Die Nachbarin lässt eine Lesegruppe in ihrer Küche üben.",
         "weg-6-1:0": "Die Kinder haben Schreibpapier. Die Lehrerin erklärt, warum alte Inhalte geprüft werden.",
         "weg-6-1:1": "Die Aufgaben müssen immer wieder abgewischt werden, aber niemand braucht den bedruckten Bogen."
-      }
+      },
+      "previousText": "Winter 1946/47. Die Tinte ist dick, die Kinder behalten die Mäntel an. Die Lehrerin kann einen Raum heizen oder in zwei Räumen kürzer unterrichten."
     },
     "weg-9-0": {
-      "chapter": 7,
+      "chapter": 15,
       "place": "Eine neue Währung",
       "title": "Die wichtigsten Ausgaben rechnen",
       "art": 3,
@@ -642,7 +668,7 @@ const story = {
       "recalls": {}
     },
     "weg-9-1": {
-      "chapter": 7,
+      "chapter": 15,
       "place": "Eine neue Währung",
       "title": "Den Schaufensterpreis vergleichen",
       "art": 3,
@@ -663,11 +689,11 @@ const story = {
       "recalls": {}
     },
     "weg-9": {
-      "chapter": 7,
+      "chapter": 15,
       "place": "Köln",
       "title": "Eine neue Währung",
       "art": 3,
-      "text": "Juni 1948. Im Westen wird die D-Mark eingeführt. Im Schaufenster erscheinen Waren, die gestern noch kaum zu sehen waren. Mutter hält das neue Geld so fest, als könne es durch die Finger fallen.",
+      "text": "Mit dem neuen Geld wäre eine Fahrt zur letzten bekannten Adresse der Tante denkbar. Geld für Pauls Schuhe und eine Fahrkarte zugleich habt ihr kaum. Die Familie zählt im Juni 1948 das neue Geld. Paul ist aus den alten Schuhen herausgewachsen.",
       "note": "Die Währungsreform in den Westzonen änderte Preise und Warenangebot. Haushalte profitierten je nach Besitz und Einkommen sehr unterschiedlich.",
       "choices": [
         {
@@ -688,10 +714,11 @@ const story = {
         "weg-2-0:1": "In vielen Gesprächen hast du gesehen, wie schnell aus einer Hoffnung ein Versprechen wird. Auch volle Auslagen garantieren deiner Familie noch keinen bezahlbaren Einkauf.",
         "weg-2-1:0": "Als du Hefte gesammelt hast, musstest du zwischen dringendem und aufschiebbarem Bedarf unterscheiden. Jetzt entscheidet ihr dasselbe für den eigenen Haushalt.",
         "weg-2-1:1": "Die Schulstube war nur mit Hilfe einer Nachbarin möglich. Auch über eine größere Anschaffung könnt ihr gemeinsam beraten."
-      }
+      },
+      "previousText": "Juni 1948. Im Westen wird die D-Mark eingeführt. Im Schaufenster erscheinen Waren, die gestern noch kaum zu sehen waren. Mutter hält das neue Geld so fest, als könne es durch die Finger fallen."
     },
     "weg-10-0": {
-      "chapter": 8,
+      "chapter": 16,
       "place": "Die beschädigte Fotografie",
       "title": "Die Fassaden vergleichen",
       "art": 1,
@@ -712,7 +739,7 @@ const story = {
       "recalls": {}
     },
     "weg-10-1": {
-      "chapter": 8,
+      "chapter": 16,
       "place": "Die beschädigte Fotografie",
       "title": "Die Rückseite lesen",
       "art": 1,
@@ -733,7 +760,7 @@ const story = {
       "recalls": {}
     },
     "weg-10-spur": {
-      "chapter": 8,
+      "chapter": 16,
       "place": "Die beschädigte Fotografie",
       "title": "Die Stempel aus der Blechdose vergleichen",
       "art": 1,
@@ -754,11 +781,11 @@ const story = {
       "recalls": {}
     },
     "weg-10": {
-      "chapter": 8,
+      "chapter": 16,
       "place": "Köln",
       "title": "Die beschädigte Fotografie",
       "art": 1,
-      "text": "Im Herbst 1948 findet Paul ein Bild vom alten Viertel. Am Rand fehlt ein Stück. Eine Nachbarin hält die abgebildete Straße für eure, Mutter meint, es sei ein anderer Häuserblock.",
+      "text": "Ein Bild des Viertels könnte der Tante helfen, einen Ort zu erkennen. Aber ein Bild allein beweist weder eine Adresse noch, wer an diesem Ort überlebt hat. Auf der Fotografie ist ein Torbogen zu sehen. Die eine Bildhälfte fehlt. Zwei Frauen nennen unterschiedliche Straßen.",
       "note": "Fotografien sind Ausschnitte mit einem Standpunkt. Für die Zuordnung helfen Beschriftung, Gebäudeformen und unabhängige Hinweise.",
       "choices": [
         {
@@ -781,13 +808,14 @@ const story = {
           "requires": "weg-1-0"
         }
       ],
-      "recalls": {}
+      "recalls": {},
+      "previousText": "Im Herbst 1948 findet Paul ein Bild vom alten Viertel. Am Rand fehlt ein Stück. Eine Nachbarin hält die abgebildete Straße für eure, Mutter meint, es sei ein anderer Häuserblock."
     },
     "weg-11-0": {
-      "chapter": 9,
+      "chapter": 17,
       "place": "Der Brief im Mai",
       "title": "Ihr einen Besuch anbieten",
-      "art": 3,
+      "art": 13,
       "text": "Die Tante möchte selbst entscheiden, wann sie nach Köln kommt. Paul ist seit eurem ersten Brief fast erwachsen geworden.",
       "note": "Das Grundgesetz wurde am 23. Mai 1949 verkündet. Staatsgründung und individuelle Rückkehr waren verschiedene Prozesse.",
       "choices": [
@@ -805,10 +833,10 @@ const story = {
       "recalls": {}
     },
     "weg-11-1": {
-      "chapter": 9,
+      "chapter": 17,
       "place": "Der Brief im Mai",
       "title": "Die Blechdose neu ordnen",
-      "art": 3,
+      "art": 13,
       "text": "In der Dose liegen Karten, Schulzettel und die alte Adresse. Keines dieser Dinge erzählt die ganze Nachkriegszeit.",
       "note": "Das Grundgesetz wurde am 23. Mai 1949 verkündet. Staatsgründung und individuelle Rückkehr waren verschiedene Prozesse.",
       "choices": [
@@ -826,11 +854,11 @@ const story = {
       "recalls": {}
     },
     "weg-11": {
-      "chapter": 9,
+      "chapter": 17,
       "place": "Köln",
       "title": "Der Brief im Mai",
-      "art": 3,
-      "text": "Mai 1949. In der britischen Besatzungszone hört ihr von der Gründung der Bundesrepublik. Fast gleichzeitig kommt eine Karte der Tante aus einer anderen Stadt. Sie lebt, schreibt sie, hat inzwischen aber ein eigenes Zimmer und eine neue Arbeit.",
+      "art": 13,
+      "text": "Die Karte, auf die Paul seit 1944 hofft, liegt vor euch. Die Tante lebt. Wie ihr den Kontakt neu aufnehmt, hängt nun auch davon ab, welchen Alltag ihr während der Suche aufgebaut habt. Paul kann ihre Handschrift inzwischen selbst lesen. Niemand muss ihm mehr nur erzählen, was auf der Karte steht.",
       "note": "Das Grundgesetz wurde am 23. Mai 1949 verkündet. Staatsgründung und individuelle Rückkehr waren verschiedene Prozesse.",
       "choices": [
         {
@@ -851,6 +879,583 @@ const story = {
         "weg-2-0:1": "Du lernst, wie man nachfragt, ohne falsche Hoffnung zu wecken.",
         "weg-2-1:0": "Du bleibst bei Paul und der kleinen Schulstube.",
         "weg-2-1:1": "Ein Hinterzimmer wird dein erster Arbeitsort für den Unterricht."
+      },
+      "previousText": "Mai 1949. In der britischen Besatzungszone hört ihr von der Gründung der Bundesrepublik. Fast gleichzeitig kommt eine Karte der Tante aus einer anderen Stadt. Sie lebt, schreibt sie, hat inzwischen aber ein eigenes Zimmer und eine neue Arbeit."
+    },
+    "bogen-0-0": {
+      "chapter": 4,
+      "art": 4,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Köln",
+      "title": "Der Umschlag ohne Hausnummer",
+      "text": "Köln, März 1945. Im Suchbüro drückt Hilde den Deckel ihrer Blechdose fest. Ein Mann hat einen Umschlag gebracht. Der Straßenname gleicht dem auf der Karte ihrer Tante, die Hausnummer ist abgerieben. Die Helferin will beide Meldungen sofort zusammenlegen. Du weißt, wie leicht aus Ähnlichkeit eine falsche Hoffnung wird.",
+      "choices": [
+        {
+          "label": "Beide Karten getrennt ablegen",
+          "result": "Der mögliche Zusammenhang steht auf einem Beiblatt, ohne den Namen festzulegen.",
+          "target": "bogen-0-1"
+        },
+        {
+          "label": "Den Überbringer nach dem Fundort fragen",
+          "result": "Er nennt eine Sammelstelle, in der Post aus mehreren Vierteln lag.",
+          "target": "bogen-0-1"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-1": {
+      "chapter": 5,
+      "art": 4,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Köln",
+      "title": "Eine Karte oder ein Mensch",
+      "text": "Die Helferin braucht dich im Büro, um ähnliche Straßennamen abzugleichen. Eine ältere Frau bietet an, mit dir zu einem erhaltenen Straßenschild zu gehen. Sie hat dort vor dem Krieg gewohnt. Die Wege sind beschwerlich. Für beide Aufgaben reicht der Tag nicht.",
+      "choices": [
+        {
+          "label": "Mit der früheren Bewohnerin in die Straße gehen",
+          "result": "Sie nimmt dich auf einem begehbaren Umweg mit.",
+          "target": "bogen-0-2"
+        },
+        {
+          "label": "Im Büro die Kartenreihe neu ordnen",
+          "result": "Du bekommst den Kasten mit den zurückgekommenen Briefen.",
+          "target": "bogen-0-5"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-2": {
+      "chapter": 6,
+      "art": 5,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Köln",
+      "title": "Der halbe Name",
+      "text": "An einer Hauswand siehst du noch vier Buchstaben des Straßennamens. Die Begleiterin ergänzt sie aus dem Gedächtnis. In ihrem Dialekt klingt ein Buchstabe anders als auf der Karte. Was sieht sie selbst, was weiß sie von früher?",
+      "choices": [
+        {
+          "label": "Nur die lesbaren Buchstaben skizzieren",
+          "result": "Die Lücke bleibt sichtbar. Im Büro lässt sich später nach mehreren Namen suchen.",
+          "target": "bogen-0-3"
+        },
+        {
+          "label": "Die Frau den ganzen früheren Namen sprechen lassen",
+          "result": "Du schreibst ihre Erinnerung als Aussage einer ehemaligen Bewohnerin auf.",
+          "target": "bogen-0-3"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-3": {
+      "chapter": 7,
+      "art": 5,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Köln",
+      "title": "Der Hof mit der Pumpe",
+      "text": "Die alte Frau erkennt eine Wasserpumpe. In dem Hof dahinter lebte eine Näherin, bei der deine Tante gearbeitet haben könnte. Ein Mann in der Behelfsunterkunft kennt den Namen der Näherin, aber keine Tante. Die Begleiterin möchte ihn nicht bedrängen.",
+      "choices": [
+        {
+          "label": "Nach dem damaligen Beruf fragen",
+          "result": "Er erinnert sich an eine zweite Werkstatt in derselben Straße.",
+          "target": "bogen-0-4"
+        },
+        {
+          "label": "Eine Nachricht zur Weitergabe hinterlassen",
+          "result": "Wer mehr weiß, kann selbst entscheiden, ob er sich meldet.",
+          "target": "bogen-0-4"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-4": {
+      "chapter": 8,
+      "art": 5,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Köln",
+      "title": "Ein Zeichen am Tor",
+      "text": "Der Rückweg führt an einer Kreidemarkierung vorbei. Eine Familie ist umgezogen und hat eine neue Adresse hinterlassen. Die Schrift ähnelt der auf dem Umschlag, passt aber nicht zur Handschrift deiner Tante. Auch eine fremde Adresse kann jemand anderem helfen.",
+      "choices": [
+        {
+          "label": "Die Nachricht für das Büro kopieren",
+          "result": "Eine andere Suchkarte erhält einen selbst angegebenen neuen Ort.",
+          "target": "bogen-0-8"
+        },
+        {
+          "label": "Die Begleiterin die Lesung kontrollieren lassen",
+          "result": "Ein falsch gelesenes Stockwerk wird berichtigt, bevor der Zettel weiterwandert.",
+          "target": "bogen-0-8"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-5": {
+      "chapter": 6,
+      "art": 4,
+      "note": "Suchstellen sammelten Meldungen aus unterschiedlichen Quellen. Verwechslungen konnten schmerzhafte Folgen haben.",
+      "place": "Köln",
+      "title": "Die Karte mit der Kerbe",
+      "text": "Im Suchkasten steckt eine Karte hinter der falschen Trennwand. Ihr fehlt eine Ecke. Jemand hat den Straßennamen zusammen mit dem Geburtsort abgeschrieben. Eine Helferin deutet auf die Übereinstimmung mit deiner Tante. Erst die Jahreszahl passt gar nicht.",
+      "choices": [
+        {
+          "label": "Geburtsort und Wohnort in zwei Zeilen trennen",
+          "result": "Die Karte lässt sich einer anderen Suche zuordnen.",
+          "target": "bogen-0-6"
+        },
+        {
+          "label": "Die Herkunft der Abschrift suchen",
+          "result": "Auf dem ersten Zettel steht die vollständige Jahreszahl. Ein Übertragungsfehler wird sichtbar.",
+          "target": "bogen-0-6"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-6": {
+      "chapter": 7,
+      "art": 6,
+      "note": "Suchstellen sammelten Meldungen aus unterschiedlichen Quellen. Verwechslungen konnten schmerzhafte Folgen haben.",
+      "place": "Köln",
+      "title": "Der Brief an eine Fremde",
+      "text": "Eine Frau hat schon eine Nachricht bekommen, die womöglich für eine andere Familie bestimmt war. Du könntest die Änderung still im Kasten vornehmen. Dann wartet die Empfängerin weiter auf jemanden, für dessen Rückkehr ihr keinen Beleg habt.",
+      "choices": [
+        {
+          "label": "Eine behutsame Berichtigung vorbereiten",
+          "result": "Die Helferin erklärt der Frau die Verwechslung und lässt ihre eigene Suche weiterlaufen.",
+          "target": "bogen-0-7"
+        },
+        {
+          "label": "Die Frau ins Büro einladen",
+          "result": "Sie kann ihren Zettel mitbringen und selbst nachfragen, was nun sicher ist.",
+          "target": "bogen-0-7"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-7": {
+      "chapter": 8,
+      "art": 4,
+      "note": "Suchstellen sammelten Meldungen aus unterschiedlichen Quellen. Verwechslungen konnten schmerzhafte Folgen haben.",
+      "place": "Köln",
+      "title": "Das Fach für offene Fälle",
+      "text": "Der Büroleiter drängt, ungeklärte Karten unter dem ähnlichsten Namen zu sammeln. Der Tisch ist voll. Du hast gesehen, welchen Schaden eine vorschnelle Zuordnung anrichten kann. Neben dem Ofen steht eine kleine leere Kiste.",
+      "choices": [
+        {
+          "label": "Ein Fach für unbestätigte Spuren anlegen",
+          "result": "Die Karten bleiben greifbar, ohne eine falsche Bestätigung auszulösen.",
+          "target": "bogen-0-8"
+        },
+        {
+          "label": "Mit Verweisen auf beiden Karten arbeiten",
+          "result": "Zusammenhänge lassen sich verfolgen und ebenso wieder auflösen.",
+          "target": "bogen-0-8"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-8": {
+      "chapter": 9,
+      "art": 11,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Köln",
+      "title": "Die Mutter am Eingang",
+      "text": "Als du die Blechdose schließt, steht Mutter vor der Tür. Sie hat gehört, jemand sei in der Straße der Tante gewesen. In ihrer Frage klingt bereits ein Wiedersehen. Du musst ihr erklären, was die Untersuchung tatsächlich ergeben hat.",
+      "choices": [
+        {
+          "label": "Ihr den Unterschied am alten Umschlag zeigen",
+          "result": "Sie sieht, dass ihr eine Straße, aber noch keinen Menschen gefunden habt.",
+          "target": "bogen-0-9"
+        },
+        {
+          "label": "Einen nächsten überprüfbaren Schritt nennen",
+          "result": "Statt sofort loszufahren wartet sie mit dir auf die nächste erreichbare Meldung.",
+          "target": "bogen-0-9"
+        }
+      ],
+      "recalls": {
+        "bogen-0-4:0": "Eine andere Suchkarte erhält einen selbst angegebenen neuen Ort.",
+        "bogen-0-4:1": "Ein falsch gelesenes Stockwerk wird berichtigt, bevor der Zettel weiterwandert.",
+        "bogen-0-7:0": "Die Karten bleiben greifbar, ohne eine falsche Bestätigung auszulösen.",
+        "bogen-0-7:1": "Zusammenhänge lassen sich verfolgen und ebenso wieder auflösen."
+      }
+    },
+    "bogen-0-9": {
+      "chapter": 10,
+      "art": 12,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Köln",
+      "title": "Pauls Karte für die Tante",
+      "text": "Paul hat eine eigene Karte gezeichnet. Darauf stehen euer Bett, die Schule, die er vermisst, und ein krummer Pfeil zur Unterkunft. Suchkarten verlangen Namen, Geburtsdaten und Orte. Seine Zeichnung könnte die Tante trotzdem sofort erkennen.",
+      "choices": [
+        {
+          "label": "Beides zusammen verwahren",
+          "result": "Im nächsten Familienbrief findet neben den Daten auch Pauls Stimme Platz.",
+          "target": "bogen-0-10"
+        },
+        {
+          "label": "Eine Abschrift für das Büro machen",
+          "result": "Die originale Kinderzeichnung bleibt sicher in der Blechdose.",
+          "target": "bogen-0-10"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-0-10": {
+      "chapter": 11,
+      "art": 6,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Köln",
+      "title": "Die erste beantwortete Anfrage",
+      "text": "Die Tür geht auf. Die Frau von der zurückgelassenen Nachricht hat ihre Angehörige gefunden. Deine Tante ist es nicht. Zum ersten Mal siehst du, was ein genau geführter Zettel für eine fremde Familie bedeuten kann. Wo bleibt deine eigene, noch offene Spur?",
+      "choices": [
+        {
+          "label": "Die überprüften Orte in die Dose legen",
+          "result": "Beim nächsten Hinweis könnt ihr neue und schon geprüfte Orte unterscheiden.",
+          "target": "weg-3"
+        },
+        {
+          "label": "Die Rückfrage im Büro weiterführen",
+          "result": "Die Suche läuft auch dann weiter, wenn du deiner Familie zu Hause helfen musst.",
+          "target": "weg-3"
+        }
+      ],
+      "recalls": {}
+    },
+    "ausklang-0": {
+      "chapter": 18,
+      "art": 13,
+      "note": "Beschädigte Melderegister, Ortswechsel und unterbrochene Verkehrswege erschwerten die Suche nach Angehörigen. Ein Adresshinweis war noch kein Lebenszeichen.",
+      "place": "Die Adresse in der Blechdose",
+      "title": "Die Straße auf der Antwortkarte",
+      "text": "Mai 1949. Die Tante schreibt ihren neuen Straßennamen sauber unter den Gruß. Auf der Skizze deiner Begleiterin von 1945 stand noch eine halbe alte Anschrift. Damals führte sie zu einer fremden Familie. Jetzt könnt ihr zum ersten Mal eine Adresse von der gesuchten Person selbst bestätigen lassen.",
+      "choices": [
+        {
+          "label": "Mit der Tante einen Besuch verabreden",
+          "result": "",
+          "target": "epilog-0-0",
+          "immediateEnd": true
+        },
+        {
+          "label": "Den Suchvermerk als geklärt zurückmelden",
+          "result": "",
+          "target": "epilog-0-1",
+          "immediateEnd": true
+        }
+      ],
+      "recalls": {
+        "bogen-0-10:0": "Beim nächsten Hinweis könnt ihr neue und schon geprüfte Orte unterscheiden.",
+        "bogen-0-10:1": "Die Suche läuft auch dann weiter, wenn du deiner Familie zu Hause helfen musst."
+      }
+    },
+    "ausklang-1": {
+      "chapter": 18,
+      "art": 13,
+      "note": "Suchstellen sammelten Meldungen aus unterschiedlichen Quellen. Verwechslungen konnten schmerzhafte Folgen haben.",
+      "place": "Die Adresse in der Blechdose",
+      "title": "Das Fach für offene Fälle",
+      "text": "Die Tante hat geschrieben. Vor dir liegen die alte fremde Namenskarte und ein neues Lebenszeichen. Paul will die erste Karte jetzt wegwerfen. Gerade sie erinnert dich daran, dass ein Happy End für euch einen ungeklärten Fall einer anderen Familie nicht löst.",
+      "choices": [
+        {
+          "label": "Die fremde Suchkarte ins Büro zurückbringen",
+          "result": "",
+          "target": "epilog-1-0",
+          "immediateEnd": true
+        },
+        {
+          "label": "Mit der Tante den damaligen Weg klären",
+          "result": "",
+          "target": "epilog-1-1",
+          "immediateEnd": true
+        }
+      ],
+      "recalls": {
+        "bogen-0-10:0": "Beim nächsten Hinweis könnt ihr neue und schon geprüfte Orte unterscheiden.",
+        "bogen-0-10:1": "Die Suche läuft auch dann weiter, wenn du deiner Familie zu Hause helfen musst."
+      }
+    },
+    "bogen-1-0": {
+      "chapter": 4,
+      "art": 7,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Köln",
+      "title": "Die Bank für Paul",
+      "text": "März 1945. Die Lehrerin breitet eine Decke über zwei Holzkisten. Paul setzt sich darauf und hält einen stumpfen Bleistift wie früher den Schulranzen. Der Keller ist trocken, hat aber kaum Licht. Das Zimmer der Schneiderin hat Fenster, doch vor der Tür fehlt ein Stück Treppe.",
+      "choices": [
+        {
+          "label": "Die Wege für kleine Kinder abgehen",
+          "result": "Eine kleine Stufe ist für Paul zu schaffen, für das hinkende Mädchen nebenan kaum.",
+          "target": "bogen-1-1"
+        },
+        {
+          "label": "Die Kinder nach ihren Zeiten fragen",
+          "result": "Einige müssen morgens Wasser tragen. Eine frühe Stunde würde sie ausschließen.",
+          "target": "bogen-1-1"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-1": {
+      "chapter": 5,
+      "art": 7,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Köln",
+      "title": "Der Raum oder der Weg",
+      "text": "Die Schneiderin hat Zeit, mit dir einen Unterrichtsraum herzurichten. Paul möchte mit einer älteren Schülerin die Kinder erreichen, die auf keiner Liste mehr stehen. Ein bequemer Raum hilft ihnen erst, wenn sie ihn finden. Wo setzt du die nächste Woche an?",
+      "choices": [
+        {
+          "label": "Mit der Schneiderin einen Klassenraum herrichten",
+          "result": "Sie schiebt ihre Arbeit in die Ecke und gibt dir einen Schlüssel auf Zeit.",
+          "target": "bogen-1-2"
+        },
+        {
+          "label": "Mit Paul die fehlenden Kinder aufsuchen",
+          "result": "Ihr nehmt ein leeres Blatt mit Platz für freiwillige Rückmeldungen mit.",
+          "target": "bogen-1-5"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-2": {
+      "chapter": 6,
+      "art": 8,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Köln",
+      "title": "Der zugeschnittene Fensterladen",
+      "text": "Das Fenster steht nach dem ersten Regen offen. Die Schneiderin könnte einen alten Laden opfern. Der würde Licht wegnehmen, aber das Zimmer schützen. Paul möchte lieber in der Nähe des Fensters lesen können als im Dunkeln trocken sitzen.",
+      "choices": [
+        {
+          "label": "Den Laden nur an der Wetterseite anbringen",
+          "result": "Ein Teil des Zimmers bleibt hell, einer vor Regen geschützt.",
+          "target": "bogen-1-3"
+        },
+        {
+          "label": "Die Tische beweglich aufstellen",
+          "result": "Bei gutem Wetter lernen die Kinder am Licht, bei Regen rücken sie weiter hinein.",
+          "target": "bogen-1-3"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-3": {
+      "chapter": 7,
+      "art": 7,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Köln",
+      "title": "Ein Tisch für zwei Arbeiten",
+      "text": "Am dritten Tag kommt eine Kundin mit einem beschädigten Mantel. Die Schneiderin braucht den Tisch für eine Stunde, die Lehrerin für das Rechnen. Die Kundin braucht den Mantel vor der nächsten kalten Nacht. Keine der beiden Aufgaben lässt sich einfach streichen.",
+      "choices": [
+        {
+          "label": "Den Unterricht in eine mündliche Stunde ändern",
+          "result": "Die Kinder rechnen mit Knöpfen auf ihren Knien, während der Mantel fertig wird.",
+          "target": "bogen-1-4"
+        },
+        {
+          "label": "Den Tag in zwei feste Zeiten teilen",
+          "result": "Die Lehrerin kann die Familien künftig vor dem Weg zum Unterricht informieren.",
+          "target": "bogen-1-4"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-4": {
+      "chapter": 8,
+      "art": 7,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Köln",
+      "title": "Die erste Tafel",
+      "text": "An der Wand hängt ein glattes Brett. Kreide ist knapp, doch der Platz reicht für ein gemeinsames Wort. Paul möchte den Namen der Tante schreiben. Ein Mädchen in der Gruppe hat den Namen seiner Mutter seit Monaten nicht mehr schreiben können.",
+      "choices": [
+        {
+          "label": "Namen als erste Übung zulassen",
+          "result": "Alle dürfen selbst wählen, welchen vertrauten Namen sie üben.",
+          "target": "bogen-1-8"
+        },
+        {
+          "label": "Mit dem neuen Unterrichtsort anfangen",
+          "result": "Die Kinder können anderen Familien schriftlich zeigen, wo die Stube liegt.",
+          "target": "bogen-1-8"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-5": {
+      "chapter": 6,
+      "art": 9,
+      "note": "Evakuierung, Vertreibung und Wohnungsmangel veränderten die Zusammensetzung von Schulgruppen. Alte Klassenlisten konnten neue Wohnorte nicht zuverlässig abbilden.",
+      "place": "Köln",
+      "title": "Die Tür mit dem Kreidestrich",
+      "text": "Paul zeigt auf ein Haus, aus dem eine Mitschülerin verschwunden ist. Die frühere Wohnung ist jetzt mit mehreren Familien belegt. Ein Kind an der Schwelle kennt den Namen nicht. Auch die neuen Bewohner möchten etwas über Unterricht erfahren.",
+      "choices": [
+        {
+          "label": "Die Einladung für alle im Haus öffnen",
+          "result": "Die Liste erfasst Kinder, die früher in ganz anderen Straßen gelebt haben.",
+          "target": "bogen-1-6"
+        },
+        {
+          "label": "Nach einer früheren Nachbarin fragen",
+          "result": "Eine Erwachsene erinnert sich an eine vorübergehende Unterkunft außerhalb des Viertels.",
+          "target": "bogen-1-6"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-6": {
+      "chapter": 7,
+      "art": 9,
+      "note": "Evakuierung, Vertreibung und Wohnungsmangel veränderten die Zusammensetzung von Schulgruppen. Alte Klassenlisten konnten neue Wohnorte nicht zuverlässig abbilden.",
+      "place": "Köln",
+      "title": "Das Mädchen mit dem Eimer",
+      "text": "In einer Seitenstraße erkennt Paul seine Mitschülerin Elsa. Sie trägt gerade Wasser für zwei Haushalte. „Was nützt eine Schule, wenn ich schon gehen muss, ehe die Stunde anfängt?“ Paul hatte sie für verschwunden gehalten. In Wahrheit fehlt ihr die Zeit.",
+      "choices": [
+        {
+          "label": "Mit ihr den möglichen Nachmittag suchen",
+          "result": "Eine kürzere zweite Gruppe wird für Elsa erreichbar.",
+          "target": "bogen-1-7"
+        },
+        {
+          "label": "Die betroffenen Familien zusammenbringen",
+          "result": "Ein Erwachsener übernimmt einen der Wassergänge, damit Elsa einmal zum Unterricht gehen kann.",
+          "target": "bogen-1-7"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-7": {
+      "chapter": 8,
+      "art": 12,
+      "note": "Evakuierung, Vertreibung und Wohnungsmangel veränderten die Zusammensetzung von Schulgruppen. Alte Klassenlisten konnten neue Wohnorte nicht zuverlässig abbilden.",
+      "place": "Köln",
+      "title": "Der Brief ohne Ziel",
+      "text": "Elsas Bruder ist evakuiert worden. Er soll wissen, dass seine Klasse wieder zusammenkommt. Die Familie kennt die letzte Unterkunft, aber keine sichere Postverbindung. Paul schlägt vor, den Brief einfach an die alte Schule zu schicken.",
+      "choices": [
+        {
+          "label": "Eine Kopie bei der Familie lassen",
+          "result": "Der Text ist nicht verloren, falls der erste Umschlag zurückkommt.",
+          "target": "bogen-1-8"
+        },
+        {
+          "label": "Die letzte bestätigte Adresse mit Datum einsetzen",
+          "result": "Spätere Helfer können erkennen, von wann diese Spur stammt.",
+          "target": "bogen-1-8"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-8": {
+      "chapter": 9,
+      "art": 12,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Köln",
+      "title": "Das Wort auf der Karte",
+      "text": "Nach der ersten gemeinsamen Stunde möchte Paul nach der Tante fragen. Schreiben übt er lieber mit einer echten Nachricht als mit abgeschriebenen Sätzen. Ihr wisst noch nicht, wo sie ist; eine Antwort dürft ihr ihm nicht versprechen.",
+      "choices": [
+        {
+          "label": "Ihm eine Karte ohne falsche Zusage diktieren",
+          "result": "Er schreibt, wo er lernt, und lässt Platz für die unbekannte Adresse.",
+          "target": "bogen-1-9"
+        },
+        {
+          "label": "Ihn eine Zeichnung zur Anschrift legen lassen",
+          "result": "Die Tante könnte ihn am Bild wiedererkennen, selbst wenn die Schrift schwer lesbar bleibt.",
+          "target": "bogen-1-9"
+        }
+      ],
+      "recalls": {
+        "bogen-1-4:0": "Alle dürfen selbst wählen, welchen vertrauten Namen sie üben.",
+        "bogen-1-4:1": "Die Kinder können anderen Familien schriftlich zeigen, wo die Stube liegt.",
+        "bogen-1-7:0": "Der Text ist nicht verloren, falls der erste Umschlag zurückkommt.",
+        "bogen-1-7:1": "Spätere Helfer können erkennen, von wann diese Spur stammt."
+      }
+    },
+    "bogen-1-9": {
+      "chapter": 10,
+      "art": 8,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Köln",
+      "title": "Der Schlüssel für morgen",
+      "text": "Die Lehrerin wird für einen anderen Bezirk gebraucht. Niemand weiß, ob sie am nächsten Morgen kommt. Die Kinder kennen Raum und Zeit. Damit daraus Unterricht wird, muss jemand aufschließen und die Aufgaben erklären. Hilde allein kann keine Lehrerin ersetzen.",
+      "choices": [
+        {
+          "label": "Eine erwachsene Vertretung organisieren",
+          "result": "Die Schneiderin öffnet den Raum; eine frühere Lehrerin übernimmt eine kurze Stunde.",
+          "target": "bogen-1-10"
+        },
+        {
+          "label": "Eine gemeinsame Lesezeit vereinbaren",
+          "result": "Die Kinder können unter Aufsicht üben, auch wenn der Fachunterricht ausfällt.",
+          "target": "bogen-1-10"
+        }
+      ],
+      "recalls": {}
+    },
+    "bogen-1-10": {
+      "chapter": 11,
+      "art": 10,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Köln",
+      "title": "Die Zeile für den nächsten Ort",
+      "text": "Paul trägt seine Karte zur Blechdose. An ihrem Rand steht nun ein Satz über die kleine Schule. Der Alltag, den ihr der Tante später zeigen wollt, ist nicht mehr ganz leer. Jetzt entscheidest du, wer eine zweite Spur dieses Ortes erhalten soll.",
+      "choices": [
+        {
+          "label": "Die Unterrichtsadresse im Suchbüro hinterlegen",
+          "result": "Wenn die Tante nach Paul sucht, kann sie die Familie über die Schule erreichen.",
+          "target": "weg-6"
+        },
+        {
+          "label": "Eine zweite Karte für die alten Nachbarn schreiben",
+          "result": "Die Nachricht über das Klassenzimmer wandert von Familie zu Familie.",
+          "target": "weg-6"
+        }
+      ],
+      "recalls": {}
+    },
+    "ausklang-2": {
+      "chapter": 18,
+      "art": 13,
+      "note": "Unterricht begann nach dem Kriegsende örtlich zu verschiedenen Zeiten, oft unter behelfsmäßigen Bedingungen. Die Lerngruppe in dieser Geschichte ist fiktiv.",
+      "place": "Die Adresse in der Blechdose",
+      "title": "Der Schlüssel zum Schulzimmer",
+      "text": "Auf Pauls Schulblatt hat die Tante einen kleinen Gruß zurückgeschickt. Jetzt kann er die Zeile selbst lesen. Der Schlüssel zur früheren Ersatzstube hängt noch an einem Nagel. Die Schneiderin braucht ihr Zimmer wieder für die Arbeit. Paul möchte der Tante zeigen, was dort begann.",
+      "choices": [
+        {
+          "label": "Eine letzte Stunde im alten Raum vereinbaren",
+          "result": "",
+          "target": "epilog-2-0",
+          "immediateEnd": true
+        },
+        {
+          "label": "Die Tante zum neuen Schulweg einladen",
+          "result": "",
+          "target": "epilog-2-1",
+          "immediateEnd": true
+        }
+      ],
+      "recalls": {
+        "bogen-1-10:0": "Wenn die Tante nach Paul sucht, kann sie die Familie über die Schule erreichen.",
+        "bogen-1-10:1": "Die Nachricht über das Klassenzimmer wandert von Familie zu Familie."
+      }
+    },
+    "ausklang-3": {
+      "chapter": 18,
+      "art": 13,
+      "note": "Evakuierung, Vertreibung und Wohnungsmangel veränderten die Zusammensetzung von Schulgruppen. Alte Klassenlisten konnten neue Wohnorte nicht zuverlässig abbilden.",
+      "place": "Die Adresse in der Blechdose",
+      "title": "Die Liste der fehlenden Kinder",
+      "text": "1949 steht Pauls Name wieder in einem Schulheft. Elsa ist ebenfalls erreichbar. Die Tante fragt in ihrer Karte nach seinen Klassenkameraden. Er will ihr antworten, ohne aus einer alten Liste verschwundene Freunde voreilig für wiedergefunden zu erklären.",
+      "choices": [
+        {
+          "label": "Mit Paul nur bestätigte Nachrichten schreiben",
+          "result": "",
+          "target": "epilog-3-0",
+          "immediateEnd": true
+        },
+        {
+          "label": "Elsa eine eigene Seite anbieten",
+          "result": "",
+          "target": "epilog-3-1",
+          "immediateEnd": true
+        }
+      ],
+      "recalls": {
+        "bogen-1-10:0": "Wenn die Tante nach Paul sucht, kann sie die Familie über die Schule erreichen.",
+        "bogen-1-10:1": "Die Nachricht über das Klassenzimmer wandert von Familie zu Familie."
       }
     }
   },
@@ -870,12 +1475,61 @@ const story = {
     "ende-3": {
       "title": "Das Heft in der Dose",
       "text": "Schulzettel und Suchkarte bleiben zusammen. Für Paul bedeutete Neubeginn auch, wieder schreiben zu können, für die Tante ein Zimmer in einer anderen Stadt."
+    },
+    "epilog-0-0": {
+      "title": "Eine Antwort aus eigener Hand",
+      "text": "Die Tante nennt einen Tag, der zu ihrer neuen Arbeit passt. Aus dem Suchen wird eine Einladung, die sie selbst annehmen kann."
+    },
+    "epilog-0-1": {
+      "title": "Die Karte mit der richtigen Adresse",
+      "text": "Im Büro muss niemand mehr über einen Straßennamen raten. In deiner Blechdose bleibt die Skizze als Erinnerung an eine andere Familie, der derselbe Weg half."
+    },
+    "epilog-1-0": {
+      "title": "Zwei Familien, zwei Geschichten",
+      "text": "Eine Karte wird geschlossen, die andere bleibt offen. Paul versteht, warum ein gefundener Name für manche eine Gewissheit und für andere erst eine Frage ist."
+    },
+    "epilog-1-1": {
+      "title": "Die datierte Spur",
+      "text": "Die Tante erklärt den Umzug mit wenigen Sätzen. Ihr tragt nur ihre bestätigten Angaben ein. Was aus anderen Menschen wurde, bleibt eine eigene Suche."
+    },
+    "epilog-2-0": {
+      "title": "Die letzte Stunde bei der Schneiderin",
+      "text": "Eine Seite aus der Stunde geht mit Pauls eigener Handschrift zur Tante. Der Raum wird zurückgegeben; das Schreiben nimmt er in die neue Schule mit."
+    },
+    "epilog-2-1": {
+      "title": "Der erste Besuchstag",
+      "text": "Die Tante entscheidet über den Termin. Wenn sie kommt, kann Paul ihr die Wege zeigen, die für ihn nach 1945 wieder Alltag wurden."
+    },
+    "epilog-3-0": {
+      "title": "Der Brief der Klasse",
+      "text": "Einige Kinder grüßen selbst. Neben anderen Namen bleibt Platz. Die Tante bekommt eine ehrliche Nachricht aus dem Viertel, nach dem sie so lange gefragt hat."
+    },
+    "epilog-3-1": {
+      "title": "Eine zweite Handschrift",
+      "text": "Elsa beschreibt den Eimer, wegen dessen sie die Stunde fast verpasste. In der Blechdose liegen künftig zwei Stimmen von Kindern, die wieder lernen konnten."
     }
   },
   "afterword": {},
   "color": "#5a5144",
   "foil": "#eac390",
-  "chapters": 9,
+  "chapters": 18,
   "endingRouteScene": "weg-2-1",
-  "endArt": 3
+  "endArt": 13,
+  "theme": "Die Adresse in der Blechdose",
+  "goal": "Eine sichere Verbindung zur Tante finden und Paul bis dahin ein Stück Alltag zurückgeben.",
+  "coverArt": 10,
+  "acts": [
+    "Die Blechdose",
+    "Der unleserliche Straßenname",
+    "Eine Schule für Paul",
+    "Zwischen Gerücht und Gewissheit",
+    "Eine Adresse für morgen",
+    "Die Tante antwortet"
+  ],
+  "routeEndings": {
+    "bogen-0-2": "ausklang-0",
+    "bogen-0-5": "ausklang-1",
+    "bogen-1-2": "ausklang-2",
+    "bogen-1-5": "ausklang-3"
+  }
 };
