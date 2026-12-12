@@ -82,6 +82,7 @@ function openPanel(title, content) {
   panel.querySelector('h2').textContent = title;
   panel.querySelector('#panelBody').replaceChildren(...content);
   if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
 }
 
 function showSources() {
@@ -123,7 +124,7 @@ function plate(index, animatePicture) {
   const enlarge = button('Vergrößern', 'picture-button', () => {
     const full = img.cloneNode();
     full.className = 'full-picture';
-    openPanel('Szenenbild', [full, element('p', story.images[index])]);
+    openPanel('Szenenbild', [bildlupe(full), element('p', story.images[index])]);
   });
   caption.append(enlarge);
   figure.append(img, caption);

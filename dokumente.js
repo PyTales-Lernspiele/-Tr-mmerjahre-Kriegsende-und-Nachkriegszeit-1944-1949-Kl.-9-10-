@@ -53,6 +53,46 @@ window.Dokumente = (() => {
   }
 
   const handwritten = 'Ich nähe wieder am Doppelfenster.';
+  function cardBack(name) {
+    const card = el('figure', undefined, 'dok-card dok-back');
+    const left = el('div', undefined, 'dok-writing');
+    left.append(
+      el('span', '2. Oktober 1944', 'dok-written-date'),
+      el('span', 'Ihr Lieben,'),
+      el('span', handwritten),
+      el('span', 'Paul, dein Knopf steckt noch in meiner Schürze.'),
+      el('span', 'Eure Helene', 'dok-sign'),
+    );
+    const right = el('div', undefined, 'dok-recipient');
+    right.append(
+      el('span', 'KÖLN\n4.10.44', 'dok-postmark'),
+      el('span', 'An die Geschwister', 'dok-print'),
+      el('span', name + ' und Paul Lenz'),
+      el('span', 'Köln'),
+    );
+    card.append(left, right, el('div', 'Absenderin · Helene Mertens · Im Hof 12 · Köln', 'dok-sender'));
+    return card;
+  }
+
+  function cardCredit() {
+    return el('p', 'Fiktive Familienunterlage · Bildpostkarte', 'dok-credit');
+  }
+
+  function lift(item, label, fn) {
+    const handle = el('button', undefined, 'dok-lift');
+    handle.type = 'button';
+    handle.setAttribute('aria-label', label);
+    handle.append(item, el('span', label, 'dok-button dok-solid'));
+    handle.addEventListener('click', fn);
+    return handle;
+  }
+
+  function postkarte(name) {
+    const root = el('div', undefined, 'dok-object');
+    root.append(cardBack(name), cardCredit());
+    return root;
+  }
+
   function karte(ctx) {
     const root = el('section', undefined, 'dok-object');
     root.setAttribute('aria-label', 'Helenes Postkarte');
@@ -72,43 +112,21 @@ window.Dokumente = (() => {
         const image = el('img', undefined, 'dok-tin');
         image.src = 'bilder/suche/dose-1944.webp';
         image.alt = 'In der grünen Blechdose liegen eine Bildpostkarte mit dem Kölner Dom und ein Schlüssel.';
-        root.append(
-          image,
-          action('Postkarte herausnehmen', () => redraw({ open: true, side: 'vorn' }, '.dok-turn'), true),
-        );
+        root.append(lift(image, 'Postkarte herausnehmen', () => redraw({ open: true, side: 'vorn' }, '.dok-turn')));
         return;
       }
       const back = draft.side === 'hinten';
-      const card = el('figure', undefined, 'dok-card' + (back ? ' dok-back' : ''));
-      if (back) {
-        const left = el('div', undefined, 'dok-writing');
-        left.append(
-          el('span', '2. Oktober 1944', 'dok-written-date'),
-          el('span', 'Ihr Lieben,'),
-          el('span', handwritten),
-          el('span', 'Paul, dein Knopf steckt noch in meiner Schürze.'),
-          el('span', 'Eure Helene', 'dok-sign'),
-        );
-        const right = el('div', undefined, 'dok-recipient');
-        right.append(
-          el('span', 'KÖLN\n4.10.44', 'dok-postmark'),
-          el('span', 'An die Geschwister', 'dok-print'),
-          el('span', ctx.name + ' und Paul Lenz'),
-          el('span', 'Köln'),
-        );
-        card.append(left, right, el('div', 'Absenderin: Helene Mertens · Im Hof 12 · Köln', 'dok-sender'));
-      } else {
-        card.append(cardImage(), el('div', 'Köln am Rhein', 'dok-front-title'));
+      if (!back) {
+        const face = el('span', undefined, 'dok-card');
+        face.append(cardImage(), el('span', 'Köln am Rhein', 'dok-front-title'));
+        const flip = lift(face, 'Karte wenden', () => redraw({ side: 'hinten' }, '.dok-back'));
+        flip.classList.add('dok-turn');
+        root.append(flip, cardCredit());
+        return;
       }
-      const fiction = el('p', 'Fiktive Familienunterlage · Bildpostkarte', 'dok-credit');
-      const turn = action(
-        back ? 'Bildseite ansehen' : 'Karte wenden',
-        () => redraw({ side: back ? 'vorn' : 'hinten' }, '.dok-turn'),
-        !back,
-      );
-      turn.classList.add('dok-turn');
-      root.append(card, fiction, turn);
-      if (!back) return;
+      const card = cardBack(ctx.name);
+      card.tabIndex = -1;
+      root.append(card, cardCredit(), action('Bildseite ansehen', () => redraw({ side: 'vorn' }, '.dok-turn')));
 
       const tools = el('div', undefined, 'dok-tools');
       const caption = el('p', 'Eine Stelle näher betrachten', 'dok-label');
@@ -207,7 +225,19 @@ window.Dokumente = (() => {
 
   const details = [
     {
+      id: 'geburt',
       label: 'Geburtsname',
+      question: 'Unter welchem Namen könnte Helene vor ihrer Hochzeit verzeichnet sein?',
+      slips: [
+        ['Mertens', 'Absenderin der Postkarte'],
+        ['Lenz', 'Mutters Erinnerung an die Kindheit'],
+      ],
+      answer: 'Lenz',
+      hint: 'Mertens steht seit ihrer Hochzeit auf den Briefen. Wie hieß Helene, als sie und Mutter Kinder waren?',
+      conflict:
+        /\b(?:geburtsname(?:\s+(?:ist|war|lautet))?|geboren[er]?|geb\.?)\s*[:,]?\s*(?:als\s+)?(?:m[ae]rtens|kruse)\b/,
+      correction:
+        'Prüfe den Geburtsnamen in deinem Brief. Mutter erinnert sich daran, wie ihre Schwester vor der Hochzeit hieß.',
       sentence: 'Ihr Geburtsname ist Lenz.',
       matches: (text) =>
         /\b(?:(?:geburtsname(?:\s+(?:ist|war|lautet))?|geboren[er]?|geb\.?)\s*[:,]?\s*(?:war sie\s+|als\s+)?lenz|lenz\s+(?:ist|war)\s+ihr\s+geburtsname)\b/.test(
@@ -215,7 +245,18 @@ window.Dokumente = (() => {
         ),
     },
     {
+      id: 'ort',
       label: 'Letzte Anschrift',
+      question: 'Welche Zeile führt zu einem bestimmten Hauseingang?',
+      slips: [
+        ['Im Hof 12, Köln', 'Adressstreifen in der Dose'],
+        ['Köln am Rhein', 'Aufdruck unter dem Bild'],
+      ],
+      answer: 'Im Hof 12, Köln',
+      hint: 'Das steht unter dem Bild vom Dom. Suche die Zeile, mit der ihr selbst das richtige Tor gefunden habt.',
+      conflict: /\bim\s+hof\s*(?:nr\.?\s*)?(?!12\b)\d+\b/,
+      correction:
+        'Die Hausnummer in deinem Brief weicht vom Adressstreifen ab. Schau im Dossier noch einmal nach.',
       sentence: 'Auf ihrer letzten Karte steht die Anschrift Im Hof 12 in Köln.',
       matches: (text) =>
         /\b(?:im\s+hof\s*(?:nr\.?\s*)?12\s*[,]?\s*(?:in\s+)?k(?:o|oe)ln|k(?:o|oe)ln\s*[,;·–-]?\s*(?:in der stra(?:ss|ß)e\s+)?im\s+hof\s*(?:nr\.?\s*)?12)\b/.test(
@@ -223,7 +264,18 @@ window.Dokumente = (() => {
         ),
     },
     {
+      id: 'datum',
       label: 'Datum der Karte',
+      question: 'Welches Datum hat Helene selbst auf die Karte geschrieben?',
+      slips: [
+        ['4. Oktober 1944', 'Im runden Poststempel'],
+        ['2. Oktober 1944', 'Über der Anrede „Ihr Lieben“'],
+      ],
+      answer: '2. Oktober 1944',
+      hint: 'An diesem Tag hat die Post die Karte abgestempelt. Paul will wissen, wann Helene den Stift in der Hand hatte.',
+      conflict:
+        /\b(?:karte vom|datiert auf|geschrieben am|schrieb (?:sie )?am|auf den)\s+(?:0?4\.?\s*(?:oktober|okt\.?)\s*(?:19)?44|0?4\s*[./-]\s*10\s*[./-]\s*(?:19)?44)\b/,
+      correction: 'Vergleiche das Datum der Karte mit dem Stempel. Wer hat welches Datum eingetragen?',
       sentence: 'Die Karte ist auf den 2. Oktober 1944 datiert.',
       matches: (text) =>
         /\b(?:(?:0?2\.?|zweiten?|zweiter)\s*(?:oktober|okt\.?)\s*(?:19)?44|0?2\s*[./-]\s*10\s*[./-]\s*(?:19)?44|1944-10-02)\b/.test(
@@ -258,39 +310,109 @@ window.Dokumente = (() => {
       el('p', 'Antwort an ' + signature + ', ' + returnAddress, 'dok-return'),
     );
     const facts = el('div', undefined, 'dok-tools');
-    facts.append(el('p', 'Angaben aus der Dose in den Brief übernehmen', 'dok-label'));
-    const snippetButtons = details.map((item) => {
-      const add = action(item.label, () => {
-        if (field.value.length + item.sentence.length + 2 > field.maxLength) {
-          outcome.textContent = 'Kürze deinen Brief etwas, damit noch eine Zeile hineinpasst.';
-          return;
-        }
-        field.value = field.value.trimEnd() + (field.value.trim() ? '\n' : '') + item.sentence;
-        update();
-      });
-      facts.append(add);
-      return add;
-    });
+    facts.append(
+      el('p', 'Schreib selbst oder vergleiche die Fundstücke und übernimm eine Zeile.', 'dok-label'),
+    );
+    const tray = el('div', undefined, 'dok-tray');
+    tray.id = 'dok-fundstuecke';
     const advice = el('p', '', 'dok-feedback');
     advice.setAttribute('aria-live', 'polite');
     const outcome = el('p', '', 'dok-feedback');
     outcome.setAttribute('role', 'status');
+    let active = details.find((item) => item.id === ctx.draft?.active);
+    let mistaken = ctx.draft?.mistaken === true;
 
-    function update(save = true) {
-      const normalized = plain(field.value);
-      snippetButtons.forEach((b, i) => {
-        b.disabled = details[i].matches(normalized);
+    const categories = details.map((item) => {
+      const button = action(item.label, () => {
+        active = active === item ? undefined : item;
+        mistaken = false;
+        update();
+        tray.querySelector('button')?.focus();
       });
-      const full =
-        /\bhelene\s+mertens\b/.test(normalized) && details.every((item) => item.matches(normalized));
-      if (save) ctx.save({ letter: field.value });
-      advice.textContent = full
-        ? 'Name, Geburtsname, letzte Anschrift und Datum stehen im Brief.'
-        : 'Du kannst den Brief so abschicken. Fehlende Angaben können eine Rückfrage nötig machen.';
-      return full;
+      button.setAttribute('aria-label', item.label);
+      button.setAttribute('aria-controls', tray.id);
+      facts.append(button);
+      return button;
+    });
+
+    function transfer(item, value) {
+      if (value !== item.answer) {
+        mistaken = true;
+        outcome.textContent = item.hint;
+        save();
+        return;
+      }
+      const text = field.value.trimEnd();
+      const next = text + (text ? '\n' : '') + item.sentence;
+      if (next.length > field.maxLength) {
+        outcome.textContent = 'Kürze deinen Brief etwas, damit noch eine Zeile hineinpasst.';
+        return;
+      }
+      field.value = next;
+      field.scrollTop = field.scrollHeight;
+      active = undefined;
+      mistaken = false;
+      update();
+      outcome.textContent = 'Übernommen · ' + item.sentence;
+      const nextButton = categories.find((button) => !button.disabled);
+      (nextButton || send).focus();
+    }
+
+    function showSlips(item) {
+      const prompt = el('p', item.question, 'dok-question');
+      prompt.id = 'dok-frage';
+      const slips = el('div', undefined, 'dok-slips');
+      slips.setAttribute('role', 'group');
+      slips.setAttribute('aria-labelledby', prompt.id);
+      for (const [value, origin] of item.slips) {
+        const slip = action(value, () => transfer(item, value));
+        slip.setAttribute('aria-label', value);
+        const description = el('span', origin, 'dok-label');
+        description.id = 'dok-beleg-' + slips.childElementCount;
+        slip.setAttribute('aria-describedby', description.id);
+        slip.prepend(description);
+        slips.append(slip);
+      }
+      tray.append(prompt, slips);
+    }
+
+    function save() {
+      ctx.save({ letter: field.value, active: active?.id, mistaken });
+    }
+
+    function update(persist = true) {
+      const normalized = plain(field.value);
+      const conflict = active?.conflict.test(normalized)
+        ? active
+        : details.find((item) => item.conflict.test(normalized));
+      const complete =
+        details.every((item) => item.matches(normalized)) &&
+        /\bhelene\s+mertens\b/.test(normalized) &&
+        !conflict;
+      tray.replaceChildren();
+      details.forEach((item, i) => {
+        const button = categories[i];
+        button.disabled = item.matches(normalized) && !item.conflict.test(normalized);
+        if (button.disabled && active === item) active = undefined;
+        button.setAttribute('aria-expanded', String(active === item));
+      });
+      tray.hidden = !active;
+      if (active) {
+        if (active === conflict) {
+          tray.append(action('Im Brief verbessern', () => field.focus()));
+        } else showSlips(active);
+      }
+      outcome.textContent = active && mistaken ? active.hint : '';
+      if (persist) save();
+      advice.textContent =
+        conflict?.correction ||
+        (complete
+          ? 'Name, Geburtsname, letzte Anschrift und Datum stehen im Brief.'
+          : 'Du kannst den Brief so abschicken. Fehlende Angaben können eine Rückfrage nötig machen.');
+      return complete;
     }
     field.addEventListener('input', () => {
-      outcome.textContent = '';
+      mistaken = false;
       update();
     });
     const send = action(
@@ -317,13 +439,14 @@ window.Dokumente = (() => {
       letter,
       el('p', 'Fiktive Familienunterlage · Dein Entwurf', 'dok-credit'),
       facts,
+      tray,
+      outcome,
       advice,
       send,
-      outcome,
     );
     update(false);
     return root;
   }
 
-  return { karte, anfrage };
+  return { karte, postkarte, anfrage };
 })();

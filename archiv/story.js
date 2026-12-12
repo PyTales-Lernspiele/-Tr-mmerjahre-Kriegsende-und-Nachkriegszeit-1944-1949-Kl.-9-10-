@@ -5,20 +5,20 @@ const story = {
   "role": "Köln · 1944–1949 · Eine spielbare historische Erzählung",
   "intro": "Paul fragt immer wieder, ob seine Tante noch lebt. Hilde besitzt eine Karte von ihr, doch der Stempel ist älter als die letzte Bombennacht. Vier Jahre lang begleitet die Blechdose die Geschwister. Erst ein Brief aus der Hand der Tante kann die Frage beantworten.",
   "images": [
-    "Ein beschädigter Bahnhof in Köln.",
-    "Menschen räumen Trümmer aus einer Straße.",
-    "Unterricht in einem provisorischen Schulraum.",
-    "Ein wieder geöffnetes Geschäft.",
-    "Helferinnen mit Suchkarten.",
-    "Ein beschädigtes Straßenschild.",
-    "Eine Frau übergibt eine Nachricht.",
-    "Kinder beim ersten Unterricht.",
-    "Arbeiten am Fenster einer Behelfsstube.",
+    "Ein Reisender vor dem beschädigten Bahnhof in Köln.",
+    "Menschen sortieren Ziegel in einer zerstörten Straße.",
+    "Die Lehrerin am Pult eines provisorischen Schulraums.",
+    "Ein Paket liegt auf der Theke des wieder geöffneten Geschäfts.",
+    "Zwei Suchhelferinnen hinter Karteikästen.",
+    "Eine Frau entziffert ein verwittertes Straßenschild.",
+    "Eine Frau und ein Postbote am Schalter. Zwischen ihnen liegt ein Brief.",
+    "Kinder vor ihren Schiefertafeln auf der Schulbank.",
+    "Am geflickten Fenster der Behelfsstube liegen Werkzeug, Stoff und eine Schiefertafel.",
     "Unterwegs mit Schulsachen im beschädigten Viertel.",
-    "Hilde untersucht eine Karte aus der Blechdose.",
-    "Hilde hört im Suchbüro einer älteren Frau zu.",
-    "Paul übt mit der Schiefertafel.",
-    "Eine Nachricht an einem wiederhergerichteten Fenster."
+    "Hilde betrachtet die Karte in der offenen Blechdose.",
+    "Hilde und eine ältere Frau hinter den Karteikästen im Suchbüro.",
+    "Paul und ein Mädchen mit einer Zeichnung auf einer Schiefertafel.",
+    "Ein Brief liegt neben der Blechdose und einer Geranie auf der Fensterbank."
   ],
   "sources": [
     [

@@ -9,6 +9,25 @@
 .dok-object * {
   box-sizing: border-box;
 }
+.dok-lift {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+.dok-lift .dok-card,
+.dok-lift .dok-front-title {
+  display: block;
+}
+.dok-lift .dok-card {
+  margin-bottom: 1.1rem;
+}
+.dok-lift:hover .dok-solid {
+  background: #1b3c32;
+}
 .dok-object .dok-tin {
   display: block;
   width: 100%;
@@ -306,4 +325,45 @@
   .dok-tools .dok-button {
     padding-inline: 0.62rem;
   }
+}
+.dok-tools .dok-button[aria-expanded='true'] {
+  background: #e6e9dc;
+  border-color: var(--dok-green);
+  box-shadow: inset 0 -3px var(--dok-green);
+}
+.dok-tools .dok-button:disabled::before {
+  content: '✓';
+  margin-right: 0.3rem;
+}
+.dok-tray {
+  padding: 0.4rem 0 0.2rem;
+}
+.dok-tray .dok-question {
+  margin: 0.2rem 0 0.6rem;
+}
+.dok-slips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.6rem;
+}
+.dok-slips .dok-button {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+  font:
+    1.32rem/1.35 Kartenhand,
+    Georgia,
+    serif;
+  background: #f8efd9;
+  border-left: 3px double #9e774f;
+  box-shadow: 0 1px 3px #55382020;
+  text-align: left;
+}
+.dok-slips .dok-label {
+  color: #665441;
+  letter-spacing: 0.01em;
+}
+.dok-letterform [role='status']:not(:empty) {
+  border-left: 2px solid #a68b66;
+  padding-left: 0.75rem;
 }

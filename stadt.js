@@ -45,6 +45,23 @@ window.Stadt = (() => {
     ['bretter', 'Die Bretter vor der Tür', false],
   ];
 
+  // Left, top, width and height in percent of each year's full drawing.
+  const areas = {
+    1944: {
+      bogen: [13, 35, 31, 57],
+      dach: [16, 0, 76, 21],
+      pumpe: [72, 55, 14, 45],
+      mantel: [86, 45, 13, 33],
+      fenster: [44, 41, 15, 39],
+    },
+    1945: {
+      bogen: [12, 27, 31, 58],
+      pumpe: [73, 51, 15, 49],
+      fenster: [44, 37, 15, 36],
+      bretter: [60, 38, 13, 28],
+    },
+  };
+
   function hof(ctx) {
     const saved = ctx.draft || {};
     let year = saved.year === '1945' ? '1945' : '1944';
@@ -62,7 +79,7 @@ window.Stadt = (() => {
     const intro = el(
       'p',
       'stadt-intro',
-      'Vergleiche die Ansicht von 1944 mit dem Hof, vor dem ihr jetzt steht. Welche drei Merkmale erkennst du an derselben Stelle wieder?',
+      'Was erkennst du 1945 an derselben Stelle wieder? Markiere drei Merkmale direkt auf den Bildern oder in der Liste. Erneutes Antippen entfernt eine Markierung.',
     );
     const bar = el('div', 'stadt-tabs');
     bar.setAttribute('role', 'group');
@@ -70,7 +87,15 @@ window.Stadt = (() => {
     const figure = el('figure', 'stadt-photo');
     const photo = picture('hof-' + year, views[year], 1024, 504);
     const sign = el('figcaption', 'stadt-photo-note');
-    figure.append(photo, sign);
+    const drawing = el('div', 'stadt-drawing');
+    drawing.append(photo);
+    figure.append(drawing, sign);
+    const spots = new Map();
+    const notice = el('p', 'stadt-discovery');
+    notice.setAttribute('aria-live', 'polite');
+    photo.addEventListener('click', () => {
+      notice.textContent = 'Schau auf die Hauswand und die Gegenstände im Hof. Die Liste unten hilft dir bei der Suche.';
+    });
     const help = feedback();
     const check = button('Anschrift abgleichen', 'stadt-primary', () => {
       if (seen.size < 2) {
@@ -98,6 +123,16 @@ window.Stadt = (() => {
       photo.alt = views[year];
       sign.textContent = year === '1944' ? 'Herbst 1944' : 'Frühjahr 1945';
       for (const tab of bar.children) tab.setAttribute('aria-pressed', String(tab.dataset.year === year));
+      for (const [id, spot] of spots) {
+        const area = areas[year][id];
+        spot.hidden = !area;
+        if (!area) continue;
+        const [left, top, width, height] = area;
+        Object.assign(spot.style, {
+          left: left + '%', top: top + '%', width: width + '%', height: height + '%',
+        });
+      }
+      notice.textContent = marks.size ? 'Markierte Merkmale · ' + marks.size : 'Tippe ein Merkmal im Hof an.';
     }
     for (const date of Object.keys(views)) {
       const tab = button(date + ' ansehen', 'stadt-tab', () => {
@@ -110,7 +145,6 @@ window.Stadt = (() => {
       tab.dataset.year = date;
       bar.append(tab);
     }
-    updateView();
     const list = el('fieldset', 'stadt-marks');
     list.append(el('legend', '', 'Welche Merkmale bleiben?'));
     for (const [id, label] of details) {
@@ -118,21 +152,34 @@ window.Stadt = (() => {
       const box = el('input');
       box.type = 'checkbox';
       box.checked = marks.has(id);
+      const spot = button('', 'stadt-spot', () => box.click());
+      spot.dataset.detail = id;
+      spot.title = label;
+      const tick = el('span', 'stadt-tick', '✓');
+      tick.setAttribute('aria-hidden', 'true');
+      spot.append(tick);
+      spot.setAttribute('aria-pressed', String(box.checked));
+      spots.set(id, spot);
+      drawing.append(spot);
       box.addEventListener('change', () => {
         if (box.checked) marks.add(id);
         else marks.delete(id);
+        spot.setAttribute('aria-pressed', String(box.checked));
+        notice.textContent = label + (box.checked ? ' · markiert' : ' · entfernt');
         help.textContent = '';
         write();
       });
       wrap.append(box, el('span', '', label));
       list.append(wrap);
     }
+    updateView();
     section.append(
       caption,
       address,
       intro,
       bar,
       figure,
+      notice,
       el('p', 'stadt-credit', 'Fiktive Anschrift und gezeichnete Hofansichten.'),
       list,
       help,
@@ -170,7 +217,7 @@ window.Stadt = (() => {
     const instruction = el(
       'p',
       'stadt-intro',
-      'Lege den Weg vom alten Tor bis zur Nähstube. Wähle einen Schnipsel und schiebe ihn an seinen Platz. Achte an den Schnittkanten auf die Höhe des Wegs, den Lattenzaun und die Ziegelmauer.',
+      'Lege den Weg vom alten Tor bis zur Nähstube. Wische einen Schnipsel seitwärts oder wähle ihn aus und nutze die Pfeiltasten darunter. Achte auf die Höhe des Wegs, den Lattenzaun und die Ziegelmauer.',
     );
     const strip = el('div', 'stadt-strip');
     strip.setAttribute('role', 'group');
@@ -197,7 +244,24 @@ window.Stadt = (() => {
         update();
         write();
       });
-      tile.append(picture('plan-' + id, '', 600, 474), el('span', 'stadt-tile-name', scrap.name));
+      const image = picture('plan-' + id, '', 600, 474);
+      image.draggable = false;
+      tile.append(image, el('span', 'stadt-tile-name', scrap.name));
+      let start;
+      tile.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        start = event;
+        tile.setPointerCapture(event.pointerId);
+      });
+      tile.addEventListener('pointercancel', () => { start = null; });
+      tile.addEventListener('pointerup', (event) => {
+        if (event.pointerId !== start?.pointerId) return;
+        const dx = event.clientX - start.clientX;
+        const dy = event.clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) < 24 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+        move(Math.sign(dx), id);
+      });
       tiles[id] = tile;
     }
     function update() {
@@ -216,10 +280,11 @@ window.Stadt = (() => {
       enlargedCaption.textContent = 'Unter der Lupe · Blatt mit ' + scraps[selected].name;
       description.textContent = scraps[selected].text;
     }
-    function move(step) {
-      const from = order.indexOf(selected);
+    function move(step, id = selected) {
+      const from = order.indexOf(id);
       const to = from + step;
       if (to < 0 || to > 2) return;
+      selected = id;
       [order[from], order[to]] = [order[to], order[from]];
       const active = document.activeElement;
       update();

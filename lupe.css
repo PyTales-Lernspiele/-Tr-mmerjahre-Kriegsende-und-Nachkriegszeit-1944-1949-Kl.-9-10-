@@ -1,0 +1,38 @@
+dialog:has(.bildlupe) {
+  width: min(94vw, 910px);
+  max-width: 98vw;
+  padding-inline: clamp(6px, 2vw, 24px);
+}
+.bildlupe button {
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  background: #fcf9f0;
+  border: 1px solid #a79879;
+  border-radius: 3px;
+  color: #253e35;
+  cursor: pointer;
+  font: 600 14px/1.4 system-ui, sans-serif;
+}
+.lupenrahmen {
+  overflow: auto;
+  max-height: 58dvh;
+  border: 1px solid #cfc5b2;
+  background-color: #e8dfcd;
+}
+.lupenrahmen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 57dvh;
+  object-fit: contain;
+}
+.lupenrahmen.nah img {
+  width: 200%;
+  max-width: none;
+  max-height: none;
+}
+.lupenrahmen:focus-visible {
+  outline: 3px solid #9a521f;
+  outline-offset: 2px;
+}

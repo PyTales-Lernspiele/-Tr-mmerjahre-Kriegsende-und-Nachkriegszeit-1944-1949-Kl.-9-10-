@@ -8,8 +8,8 @@ const AKTEN = {
     title: 'Eine Anschrift für die Antwort',
     image: 'hof-1945',
     paragraphs: [
-      'Unter dem Bogen ist die Scheibe noch mit Pappe geflickt. Im Fenster hängt ein neuer Zettel. Käthe hat die Stube so weit hergerichtet, dass sie hier Post annehmen kann. Früher hat sie am gleichen Fenster Hosen gekürzt. Jetzt sieht man ihr Handgelenk durch das Loch in der eigenen Strickjacke.',
-      '„Wenn jemand eure Tante findet, wohin soll er schreiben?“ Paul zeigt auf die Bretter vor eurer früheren Haustür. Käthe schiebt ihm den Stift zu. Er schreibt deinen Namen auf die Pappe. Sie nagelt sie so hin, dass man sie von der Straße lesen kann.',
+      'Eine Hälfte des Doppelfensters ist noch mit Pappe geflickt. Hinter der anderen sitzt Käthe. Früher hat sie sich hier von Helene die Ärmel abstecken lassen. Jetzt sieht man ihr Handgelenk durch das Loch in der eigenen Strickjacke.',
+      '„Wenn jemand eure Tante findet, wohin soll er schreiben?“ Paul zeigt auf die Nähstube. „Und woran erkennt er, dass Post für euch hier abgegeben werden kann?“ Käthe schiebt ihm den Stift zu. Paul schreibt deinen Namen so groß auf die Pappe, dass man ihn vom Tor aus lesen kann.',
       'Ein Mann mit einem gefalteten Blatt wartet im Tor. Auf Käthes Tisch liegt ihr Heft mit den Namen der Leute, die seit März im Hof waren.',
     ],
     evidence: [
@@ -52,7 +52,7 @@ const AKTEN = {
     title: 'Ein zweites Blatt für Jan',
     image: 'jan',
     paragraphs: [
-      '„Jan Wrona“, liest du. Der Mann tippt auf das zweite Wort. „Wrona. Schreibst du das auch auf den kleinen Zettel? Der große weicht mir durch.“ Er wurde aus Polen nach Deutschland zur Arbeit gezwungen. Auf einem alten Papier steht sein Vorname als Johann. Seine Schwester würde ihn immer Jan nennen.',
+      '„Jan Wrona“, liest du. Der Mann tippt auf das zweite Wort. „Wrona. Schreibst du das auch auf den kleinen Zettel? Der große weicht mir durch.“ Die Nationalsozialisten haben Jan aus Polen nach Deutschland verschleppt und hier zur Arbeit gezwungen. Auf seinen Papieren steht Johann. Seine Schwester nennt ihn Jan.',
       'Jan will bei einer Stelle für verschleppte Menschen nach der Schwester fragen. Er schreibt beide Formen auf und setzt den Namen ihres Dorfes darunter. Als Paul ihm eure Karte hinhält, gibt er sie gleich zurück. „Für meine Schwester können sie vielleicht Listen aus den Lagern prüfen. Wo deine Tante gewohnt hat, weiß ich nicht.“',
       'Jan faltet den Zettel in ein Stück Wachstuch. Den falschen Vornamen darauf mag er immer noch nicht. Aber er möchte, dass jemand nach beiden Einträgen schaut.',
     ],
@@ -62,20 +62,30 @@ const AKTEN = {
         id: 'aJan',
         status: 'gesichert',
         title: 'Jan und Johann',
-        text: 'Jan hat die beiden Namensformen auf seinen eigenen Papieren gezeigt. Er nennt sie zusammen, für die Suche nach seiner Schwester.',
+        text: 'Jan zeigt euch seine Papiere. Für die Suche nach seiner Schwester schreibt er beide Namensformen auf.',
       },
     ],
     choices: [{ label: 'Mit Paul nach den Namen in eurer Schublade sehen', to: 'aSchublade' }],
   },
   aSchublade: {
-    date: 'Winter 1945/46',
-    year: 1945,
+    date: 'Januar 1946',
+    year: 1946,
     place: 'Köln · Bei der Mutter',
     title: 'Die Namen auf dem Hochzeitsbild',
     image: 'dose-1946',
     paragraphs: [
-      'Mutter holt das Hochzeitsbild von der Wand. Die beiden Namen, die sie euch im Frühjahr genannt hat, stehen auf der Rückseite. „Meine Mutter hat das geschrieben“, sagt sie. Sie lässt die Brille auf, obwohl sie nur noch das Gesicht ihrer Schwester anschaut. Das Bild ist innen am Holzrahmen festgeklebt, es bleibt bei ihr.',
-      'Auf der Karte steht, wo Helene am 2. Oktober 1944 geschrieben hat. Auf dem Adresszettel ist die Zwölf deutlich. Paul schreibt beides nebeneinander, mit Platz für die Jahre danach. Er lässt die Feder über der Lücke hängen, bis ein Tropfen fällt.',
+      'Mutter holt das Hochzeitsbild von der Wand. Hinten auf dem Rahmen stehen die beiden Namen, die sie euch im Frühjahr genannt hat. „Meine Mutter hat das geschrieben“, sagt sie. Sie lässt die Brille auf, obwohl sie nur noch das Gesicht ihrer Schwester anschaut.',
+      'Auf der Karte ist jetzt ein Knick quer durch den Dom. Du streichst sie glatt, während Paul die Kölner Anschrift und den 2. Oktober 1944 abschreibt.',
+    ],
+    echoes: [
+      {
+        after: 'aJan',
+        text: 'Wie Jan am Tor setzt Paul zwei Namen nebeneinander. „Das sieht ja aus wie zwei Leute.“ Mutter macht einen Bleistiftstrich dazwischen und schreibt „geborene“ darüber.',
+      },
+      {
+        after: 'aHofliste',
+        text: 'Paul zieht mit dem Lineal Spalten wie in Käthes Hofbuch. Hinter „zuletzt gesehen“ hält er die Feder so lange über dem Papier, bis ein Tropfen fällt.',
+      },
     ],
     evidence: [
       {
@@ -92,10 +102,10 @@ const AKTEN = {
     year: 1946,
     place: 'Köln · Nähstube',
     title: 'Ein Brief nach Hamburg',
-    image: 'dose-1946',
+    image: 'kartei',
     paragraphs: [
-      'Käthe hat von einem Suchdienst in Hamburg gehört. Köln liegt in der britischen Besatzungszone. Jetzt hat eure Frage eine andere Anschrift als das alte Haus. Paul legt Karte, Adresszettel und die Abschrift der Namen vor dich hin.',
-      '„Schreib auch, wo du das herhast, {name}. Sonst denken sie am Ende, wir hätten sie gestern erst gesehen.“ Unter die Anfrage kommt eure erreichbare Anschrift in der Nähstube.',
+      'Käthe hat endlich eine Adresse für eure Suche. An den Suchdienst in Hamburg könnt ihr aus der britischen Besatzungszone schreiben. Paul legt Karte, Adresszettel und die Abschrift der Namen vor dich hin.',
+      '„Schreib auch, wo du das herhast, {name}. Sonst denken sie am Ende, wir hätten sie gestern erst gesehen.“',
     ],
     sources: ['film', 'biggs'],
     task: 'anfrage',
@@ -121,10 +131,10 @@ const AKTEN = {
     year: 1946,
     place: 'Köln · Hinterhaus',
     title: 'Das Fenster mit dem blauen Faden',
-    image: 'hof-1945',
+    image: 'postbote',
     paragraphs: [
       'Am Hinterhaus bindet eine Frau einen blauen Wollfaden um den Fenstergriff. „An der Tür hängt er morgen nicht mehr.“ Der Briefträger fragt nach dem vollen Namen auf dem Umschlag. Sie ruft ihre Schwägerin, und erst die holt den Brief herein.',
-      'Auf dem Rückweg erzählt der Mann, wo er Käthes Namen auf seiner zusammengefalteten Liste vermerkt hat. Ein anderer Bote muss das Fenster auch finden können. Paul malt einen Torbogen unter die Adresse auf eurem zweiten Umschlag. „Dann weiß er, welchen ich meine.“',
+      'Auf dem Rückweg zeigt der Mann, wo er Käthes Namen auf seiner Liste vermerkt hat. „Und wenn ich mal krank bin? Mein Kollege kennt sich hier nicht aus.“ Paul zeichnet den Torbogen an den Rand der Liste. „Dann weiß er, welchen ich meine.“',
     ],
     evidence: [
       {
@@ -144,7 +154,7 @@ const AKTEN = {
     image: 'dose-1946',
     paragraphs: [
       'Frau Beck ist noch im Mantel. Auf dem Tisch liegt der Brief ihres Mannes. „Er war Bäcker“, diktiert sie. Auf dem Briefkopf steht aber „Lagerarbeiter“. Frau Beck dreht die Tasse ihres Mannes um, die sauber mit dem Rand nach unten auf dem Tisch steht. „Als die Backstube zu war. Das hab ich immer weggelassen.“',
-      'Du setzt zu beiden Berufen die Zeit, aus der sie stammen. Frau Beck will selbst unterschreiben. „Wenn er das in die Hände kriegt, soll er mich an dem krummen B erkennen.“ Um euer Kuvert knotet sie einen alten Schürzenfaden. Damit findet ihr es in der Dose zwischen all den losen Blättern.',
+      'Du setzt zu beiden Berufen die Zeit, aus der sie stammen. Frau Beck will selbst unterschreiben. „Wenn er das in die Hände kriegt, soll er mich an dem krummen B erkennen.“ Um die Abschrift eurer eigenen Anfrage knotet sie einen alten Schürzenfaden. So findet ihr sie zwischen all den Zetteln in der Dose.',
     ],
     evidence: [
       {
@@ -161,9 +171,19 @@ const AKTEN = {
     year: 1947,
     place: 'Köln · Nähstube',
     title: 'Ein Umschlag an dich',
-    image: 'dose-1946',
+    image: 'szene-8',
     paragraphs: [
-      '„{name} Lenz, c/o Nähstube, Im Hof 12, Köln.“ Paul liest die Zeile langsam und schiebt die Karte über den Nähtisch. Diesmal wartest du, bis er mit dir auf die Rückseite schaut.',
+      '„{name} Lenz, c/o Nähstube, Im Hof 12, Köln.“ Paul liest die Zeile langsam. Auf dem Nähtisch liegt ein Umschlag aus Hamburg.',
+    ],
+    echoes: [
+      {
+        after: 'aBote',
+        text: 'Ein fremder Briefträger steht vor der Scheibe. Er tippt auf den kleinen Bogen am Rand seiner Liste. Paul grinst. „Der stimmt bis auf den letzten Stein.“',
+      },
+      {
+        after: 'aBender',
+        text: 'Frau Beck hat ihn für euch angenommen. Am Schürzenfaden zieht Paul eure Abschrift aus der Dose. „Lesen Sie mit, Frau Beck? Dann wissen Sie schon, wie so eine Antwort aussieht.“',
+      },
     ],
     sources: ['film', 'biggs'],
     choices: [
@@ -176,10 +196,10 @@ const AKTEN = {
     year: 1947,
     place: 'Köln · Nähstube',
     title: 'Was in der Anfrage noch fehlt',
-    image: 'dose-1946',
+    image: 'kartei',
     paragraphs: [
-      '„An {name} Lenz. Können Sie uns den vollständigen Namen mit Geburtsnamen sowie die letzte sicher bekannte Anschrift und deren Datum zusammen mitteilen?“ Paul sieht die Anfrage in der Dose durch. „Wir hatten die Karte bei uns. In Hamburg konnten sie die doch nicht sehen.“',
-      'Du gehst mit ihm die vier Angaben durch. Paul holt die Zeile vom Hochzeitsbild. Ihr legt die Lesart der Karte neben den Adresszettel und unterschreibt den Nachtrag gemeinsam.',
+      '„An {name} Lenz. Können Sie uns den vollständigen Namen mit Geburtsnamen sowie die letzte sicher bekannte Anschrift und deren Datum zusammen mitteilen?“ Paul sieht eure Abschrift durch. „Wir hatten die Karte bei uns. In Hamburg konnten sie die doch nicht sehen.“',
+      'Du gehst mit ihm die vier Angaben durch. Paul holt die Zeile vom Hochzeitsbild. Ihr legt die Karte neben den Adresszettel und unterschreibt den Nachtrag gemeinsam.',
     ],
     sources: ['biggs'],
     choices: [
@@ -197,7 +217,7 @@ const AKTEN = {
     image: 'dose-1946',
     paragraphs: [
       'Käthe hat das Papier für den zweiten Brief beigesteuert. An Pauls Hose kann man sehen, wie lange ihr schon wartet. Zweimal hat Käthe den Saum ausgelassen. In der Dose liegen jetzt eure erste Abschrift und der Nachtrag darüber.',
-      'Ein Bild von Helene heute hat niemand geschickt. Eine Karte mit fast demselben Namen findet Paul schließlich ganz in der Nähe.',
+      'Als Paul ein Stück Kreide am Brett vor der Nähstube aufhebt, entdeckt er über seinem Kopf eine Karte mit fast demselben Namen.',
     ],
     evidence: [
       {
@@ -214,7 +234,7 @@ const AKTEN = {
     year: 1947,
     place: 'Köln · Nähstube',
     title: 'Ein Blatt kann weiterwandern',
-    image: 'dose-1946',
+    image: 'kartei',
     paragraphs: [
       '„An {name} Lenz. Wir führen Ihre Suche nach Helene Mertens, geb. Lenz. Eine jüngere Anschrift können wir Ihnen bisher nicht mitteilen.“ Du liest das „bisher“ noch einmal. Es ist das einzig Neue auf dem Blatt.',
       'Die Angaben aus eurer ersten Anfrage genügen zum Vergleichen. Vor der Nähstube geht der Alltag weiter. Als Paul im Sommer wieder über das Brett mit den Zetteln schaut, bleibt sein Finger an einem großen H hängen.',
@@ -258,7 +278,7 @@ const AKTEN = {
     year: 1947,
     place: 'Köln · Eine Flickstube',
     title: 'Die Frau unter der Arbeitslampe',
-    image: 'szene-8',
+    image: 'flickstube',
     paragraphs: [
       'Die Frau unter der Lampe hält einen Strumpf über einen Stopfpilz. Paul sieht die Hände vor dem Gesicht. Als sie hochschaut, schüttelt er schon den Kopf. Trotzdem fragt sie, wie die Frau heißt, die ihr sucht. Bei „Helene“ nickt sie.',
       '„Helene Martens, geborene Kruse. Meine Schwestern hießen auch alle Kruse. Soll ich euch das aufschreiben?“ Sie taucht die Feder ein und setzt die beiden Namen untereinander. Für den Strumpf auf dem Pilz wartet draußen ein Junge.',
@@ -273,7 +293,7 @@ const AKTEN = {
     image: 'dose-1946',
     paragraphs: [
       'Käthe schiebt dir ein gefaltetes Blatt über den Tisch. „Liebe {name} Lenz, ich heiße auch Helene. Mein Mann hieß Martens, mit a, und mein Vater Kruse. Ich habe lange überlegt, wie ich euch das schreiben soll. Ich weiß, wie einem zumute ist, wenn endlich ein Umschlag da ist. Helene Martens, geb. Kruse.“',
-      'Paul hat den oberen Rand des Papiers festgehalten. Wo seine Finger lagen, ist es weich geworden. „Dürfen wir ihren Brief behalten?“ Ihr legt ihn zum Aushang und nehmt Mutters Zeile vom Hochzeitsbild dazu.',
+      'Paul hat den oberen Rand des Papiers festgehalten. Wo seine Finger lagen, ist es weich geworden. „Dürfen wir ihren Brief behalten?“ Ihr legt ihn neben die Abschrift vom Hochzeitsbild.',
     ],
     choices: [{ label: 'Ihre beiden Namen neben Mutters Angabe legen', to: 'aVergleich' }],
   },
@@ -283,12 +303,13 @@ const AKTEN = {
     place: 'Köln · Nähstube',
     title: 'Welche Angabe trennt die beiden Frauen?',
     image: 'dose-1946',
+    compare: true,
     paragraphs: [
-      'Paul liest Mutters Abschrift laut. „Helene Mertens, geborene Lenz.“ Daneben steht die eigene Angabe der Frau von der Flickstube. „Helene Martens, geborene Kruse.“ Er will wissen, was an eurem ersten Verdacht falsch war.',
+      'Paul legt die Abschrift vom Hochzeitsbild neben die Zeilen der Frau aus der Flickstube. „Hier hat jemand mit dem Ärmel die Tinte verwischt. Wenn das doch ein e ist?“',
     ],
     choices: [
-      { label: 'Die Frau von der Flickstube nennt Kruse als Geburtsnamen', to: 'aGetrennt' },
-      { label: 'Schon das a anstelle des e schließt eine Verwechslung aus', to: 'aBuchstabe' },
+      { label: 'Paul die beiden Geburtsnamen zeigen', to: 'aGetrennt', field: 'geburt' },
+      { label: 'Den einzelnen Buchstaben mit Paul untersuchen', to: 'aBuchstabe', field: 'ehe' },
     ],
   },
   aBuchstabe: {
@@ -307,10 +328,20 @@ const AKTEN = {
     year: 1947,
     place: 'Köln · Nähstube',
     title: 'Ein Name darf wieder ihr gehören',
-    image: 'dose-1946',
+    image: 'hof-1945',
     paragraphs: [
       '„Dann ist der Zettel einfach für Leute, die ihre Socken hinbringen“, sagt Paul. Als ihr am Brett vorbeikommt, löst sich der Aushang an einer Ecke. Er drückt ihn fest. Die Frau soll wieder Aufträge bekommen.',
-      'Im Suchheft schreibst du hinter die Vermutung, wie ihr den Irrtum erkannt habt. Die Arbeitsanschrift streicht ihr aus eurer Anfrage nach der Tante.',
+      'Du streichst die Anschrift der Flickstube aus eurer Liste. Hinter dem Namen steht jetzt „geborene Kruse“.',
+    ],
+    echoes: [
+      {
+        after: 'aBesuchMartens',
+        text: '„Kann sie auch Ärmel verlängern?“ Paul zieht an seinem zu kurzen Pullover. Beim zweiten Besuch in der Flickstube nimmt Frau Martens erst einmal Maß.',
+      },
+      {
+        after: 'aBriefMartens',
+        text: 'Den Dank an Frau Martens schreibt Paul allein. Dann kommt er noch mal zurück. „Wie schreibt man eigentlich das Wort, das sie gebraucht hat? Zumute?“',
+      },
     ],
     evidence: [
       {
@@ -327,10 +358,20 @@ const AKTEN = {
     year: 1948,
     place: 'Köln · Eingangspost',
     title: 'Die Auskunft vom Meldeamt',
-    image: 'dose-1946',
+    image: 'kartei',
     paragraphs: [
       'Die Suchstelle hat am letzten bekannten Wohnort nachgefragt. „Für {name} Lenz. Zur gesuchten Helene Mertens, geb. Lenz, ist in der Auskunft des Kölner Meldeamts die Anschrift Im Hof 12 vermerkt. Eine spätere Adresse wurde uns nicht mitgeteilt.“',
-      '„Aber das ist hier.“ Paul geht hinaus und sieht durch das doppelte Fenster wieder herein. Vor der Zwölf steht Käthe. Eine Angabe kann noch auf der alten Meldekarte stehen, wenn längst andere vor der Tür stehen. Du schreibst das Datum der Auskunft neben den Eintrag und lässt den Platz für Helenes nächsten Ort frei.',
+      '„Aber das ist hier.“ Paul geht hinaus und sieht durch das Doppelfenster wieder herein. Du setzt das Datum der Auskunft neben die alte Anschrift.',
+    ],
+    echoes: [
+      {
+        after: 'aHofliste',
+        text: 'Käthe holt ihr Heft. Neben deinem Namen steht immer noch „Kellerstube“. „Wann seid ihr da raus, {name}?“ Sie lässt den alten Eintrag stehen und fügt das Auszugsdatum hinzu.',
+      },
+      {
+        after: 'aJan',
+        text: 'Jan hat vor seiner Abreise bei Käthe eine Anschrift für seine Schwester hinterlegt. „Ob sie inzwischen weiß, wo er ist?“ Käthe schüttelt den Kopf. „Ich hab ihm geschrieben. Antwort hab ich noch keine.“',
+      },
     ],
     sources: ['biggs'],
     evidence: [
@@ -344,21 +385,21 @@ const AKTEN = {
     choices: [{ label: 'Die Auskunft mit ihrem Datum in die Dose legen', to: 'aWinter' }],
   },
   aWinter: {
-    date: 'Winter 1948/49',
-    year: 1948,
+    date: 'Januar 1949',
+    year: 1949,
     place: 'Köln · Nähstube',
-    title: 'Die Anschrift muss stimmen bleiben',
+    title: 'Das Schild hinter der Scheibe',
     image: 'dose-1949',
     paragraphs: [
-      'Paul muss nicht mehr auf die Zehenspitzen, um oben auf dem Fensterbrett nach Post zu sehen. Käthe hat wieder Kundschaft. Als eine neue Scheibe eingesetzt wird, wandert das Schild mit euren Namen auf die Innenseite.',
-      '„{name}, hast du eigentlich noch die Abschrift?“ Sie meint eure Suchanschrift. An der Falz ist das Papier fast durch. Du schreibst die Adresse noch einmal. Diesmal lässt Paul genug Platz unter seiner Zeichnung für einen ganzen Brief.',
+      'Paul muss sich längst nicht mehr auf die Zehenspitzen stellen, um auf dem Fensterbrett nach Post zu sehen. Die Pappe kommt herunter. Käthe hält den Namen, den Paul damals darauf geschrieben hat, hinter die neue Scheibe.',
+      '„Liest man das von draußen, {name}?“ Ihr prüft es vom Tor aus. Das L ist fast weg. Paul zieht es nach, während du den Brief an den Suchdienst aufsetzt. „Sie erreichen uns weiterhin bei Käthe Frings in der Nähstube.“',
     ],
     evidence: [
       {
         id: 'rueckpost',
         status: 'gesichert',
         title: 'Die Rückanschrift ist weiterhin erreichbar',
-        text: 'Käthe nimmt im Winter 1948/49 weiterhin Briefe an {name} Lenz, c/o Nähstube, Im Hof 12, Köln, an. Paul hat das neue Schild geprüft.',
+        text: 'Käthe nimmt im Januar 1949 weiterhin Briefe an {name} Lenz, c/o Nähstube, Im Hof 12, Köln, an. Der Name ist vom Tor aus zu lesen.',
       },
     ],
     choices: [{ label: 'Die Nähstube als Rückanschrift bestätigen', to: 'aTreffer' }],
@@ -371,7 +412,17 @@ const AKTEN = {
     image: 'hof-1949',
     paragraphs: [
       '„An {name} Lenz. Eine Frau, die sich Helene Mertens, geb. Lenz, nennt, sucht ebenfalls Angehörige. Sie nennt Köln, Im Hof 12, und fragt nach zwei Geschwistern, darunter einem Paul. Sie bittet um Weiterleitung eines Familienbriefs an eine Nähstube in Bonn.“',
-      'Paul liest seinen Namen noch einmal. „Das kam über uns beide in die Kartei?“ Die Stelle hat eure Anfrage und ihre Suchmeldung miteinander verglichen. An die Arbeitsadresse darf ein Brief geschickt werden. Ob und wo die Frau dort wohnt, steht auf keinem der Blätter.',
+      '„Sie hat nach uns gefragt?“ Paul liest seinen Namen noch einmal. Die Stelle hat beide Suchmeldungen miteinander verglichen. Die Bonner Nähstube nimmt Post an. Ob die Frau auch dort wohnt, steht nirgends.',
+    ],
+    echoes: [
+      {
+        after: 'aBote',
+        text: 'Unter die Rückanschrift zeichnet Paul den Torbogen, genau wie auf der Liste des Briefträgers. „Falls sie den Weg vergessen hat.“',
+      },
+      {
+        after: 'aBender',
+        text: 'Paul zieht den Faden um eure Abschrift auf und trägt sie zu Frau Beck. Sie leiht ihm ihren Federhalter für den Brief nach Bonn. „Sie soll doch an deiner Schrift sehen, wie groß du schon bist.“',
+      },
     ],
     sources: ['biggs', 'forschung'],
     evidence: [
@@ -391,7 +442,7 @@ const AKTEN = {
     title: 'Der Umschlag im Umschlag',
     image: 'szene-13',
     paragraphs: [
-      'Paul legt den Brief mit der Torbogenzeichnung in ein gefaltetes Blatt. Du schreibst auf den inneren Umschlag „Helene Mertens, persönlich“ und eure Kölner Rückanschrift auf die Klappe. Der äußere Umschlag geht an den Suchdienst. Von dort wird der verschlossene Brief an die von Helene genannte Nähstube in Bonn weitergeleitet.',
+      'Paul faltet seine Seite in deine. Auf den inneren Umschlag schreibst du „Helene Mertens, persönlich“. Der äußere Umschlag geht nach Hamburg. Von dort reist euer verschlossener Brief weiter zur Nähstube in Bonn.',
       'Wochen später klopft Käthe mit einer Schere an die Scheibe. Sie hält einen dünnen Umschlag hoch. Die Schrift darauf kennst du vom Oktober 1944.',
     ],
     choices: [{ label: 'Den Umschlag mit Paul öffnen', to: 'briefA' }],

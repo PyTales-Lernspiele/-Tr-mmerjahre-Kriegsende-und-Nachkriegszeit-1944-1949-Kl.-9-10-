@@ -49,16 +49,18 @@ function labeledIcon(label, kind, cls) {
   return n;
 }
 const names = {
-  kaethe: 'Käthe Frings liest am Tisch einen abgenutzten Brief. Ihr Ärmel ist geflickt.',
-  dorn: 'Josef Dorn hält den Schlüsselbund über sein aufgeschlagenes Mietheft.',
-  jan: 'Jan Wrona schlägt am Tor seine Papiere in Wachstuch ein.',
-  helene: 'Helene sitzt mit dem Maßband um den Hals am Fenster und schreibt.',
-  'szene-4': 'Eine Suchhelferin ordnet beschriftete Karteikarten.',
-
-  'geschwister-1944':
-    'In der beschädigten Küche zeigt Pauls Schwester auf die Karte. Paul beugt sich zu ihr, der Schlüssel liegt in der grünen Blechdose.',
-  'szene-8': 'Am beschädigten Fenster der Werkstatt.',
-  'szene-13': 'Am Fenster wird die Antwort entgegengenommen.',
+  kaethe: 'Käthe Frings liest einen Brief auf einem hölzernen Lesepult. Ihr Ärmel ist geflickt.',
+  dorn: 'Josef Dorn steht im Hof vor dem offenen Mietheft. Zwei Schlüssel liegen auf der rechten Seite.',
+  jan: 'Jan Wrona steht am Tor. Vor ihm liegen Papiere in einem verschnürten Wachstuch.',
+  helene: 'Helene sitzt mit dem Maßband um den Hals am Fenster. Vor ihr liegen Feder, Briefbogen und Umschlag.',
+  postbote: 'Draußen im Schnee blickt der Briefträger zum Fenster hoch. Am Griff ist ein blauer Faden verknotet.',
+  flickstube: 'Frau Martens hinter der Nähmaschine. Unter der Arbeitslampe liegen ein Stopfpilz und ein Strumpf.',
+  kartei: 'Eine offene Holzschublade mit Karteikarten, daneben eine Lupe und ein Stempel.',
+  'geschwister-1944': 'Paul und seine Schwester betrachten die Postkarte in der grünen Blechdose. Davor liegt der Schlüssel.',
+  'geschwister-1949': 'Fünf Jahre später schauen die Geschwister über blühende Geranien aus dem ausgebesserten Fenster.',
+  'szene-4': 'Zwei Suchhelferinnen hinter den Karteikästen.',
+  'szene-8': 'Am geflickten Fenster der Behelfsstube liegen Werkzeug, Stoff und eine Schiefertafel.',
+  'szene-13': 'Ein Brief liegt neben der Blechdose und einer Geranie auf der Fensterbank.',
   'hof-1944': 'Blick auf Torbogen, Doppelfenster und Pumpe vor dem letzten Kriegswinter.',
   'hof-1945': 'Derselbe Hof mit eingestürztem Dach, Schutt und verbretterter Tür.',
   'hof-1949': 'Der Hof mit geflicktem Dach, Bohnenranken und einer offenen Mauer.',
@@ -179,10 +181,19 @@ function visit(to, result, letter) {
 function visited() {
   return state ? [...state.path.map((p) => p.id), state.scene] : [];
 }
+function sceneLines(s) {
+  const extra = (s.echoes || []).filter((line) => visited().includes(line.after));
+  return s.paragraphs.concat(extra.map((line) => line.text));
+}
 function notes() {
   const evidence = new Map();
-  for (const id of visited()) for (const ev of SZENEN[id].evidence || []) evidence.set(ev.id, ev);
-  return [...evidence.values()];
+  for (const id of visited()) {
+    for (const ev of SZENEN[id].evidence || []) {
+      evidence.delete(ev.id);
+      evidence.set(ev.id, { ...ev, scene: id });
+    }
+  }
+  return [...evidence.values()].reverse();
 }
 function sources(ids) {
   const entries = ids ? QUELLEN.filter((s) => ids.includes(s.id)) : QUELLEN;
@@ -223,6 +234,29 @@ function sources(ids) {
   const whole = btn('Alle Quellen ansehen', 'text-button', () => sources());
   modal(ids ? 'Quellen zu dieser Szene' : 'Quellen & Spielwelt', intro, list, ...(ids ? [whole] : []));
 }
+function keepsakes() {
+  const items = el('div', null, 'keepsakes');
+  if (state.path.some((step) => step.id === 'karte')) {
+    const card = el('details', null, 'saved-card');
+    card.append(el('summary', 'Helenes Postkarte ansehen'), Dokumente.postkarte(state.name));
+    items.append(card);
+  }
+  if (state.path.some((step) => step.id === 'skizze')) {
+    const map = el('details');
+    const strip = el('div', null, 'full-plan');
+    strip.setAttribute('role', 'img');
+    strip.setAttribute('aria-label', 'Von der Gasse durch das Tor, am Lattenzaun entlang, um die Pumpe und an der Ziegelmauer vorbei zur Nähstube.');
+    for (const id of ['falte', 'fleck', 'riss']) {
+      const piece = picture('plan-' + id);
+      piece.alt = '';
+      strip.append(piece);
+    }
+    map.append(el('summary', 'Den zusammengesetzten Plan ansehen'), strip,
+      el('p', 'Fiktive Handskizze · Der Weg zur Nähstube', 'dok-credit'));
+    items.append(map);
+  }
+  return items;
+}
 function dossier() {
   const intro = el(
     'p',
@@ -232,6 +266,22 @@ function dossier() {
     'panelintro',
   );
   const content = [intro];
+  const items = state && keepsakes();
+  const log = el('details', null, 'log');
+  log.append(el('summary', 'Begegnungen und Familienpost nachlesen'),
+    el('p', 'Gespräche, Briefe und Suchanfragen der Familie sind für das Spiel erfunden.', 'empty'));
+  const pages = new Map();
+  for (const id of visited().reverse()) {
+    const s = SZENEN[id];
+    const page = el('details');
+    page.append(el('summary', s.date + ' · ' + s.title));
+    page.append(familyText(s));
+    const copy = state.path.find((step) => step.id === id)?.letter;
+    if (copy) page.append(el('p', copy, 'letter-copy'));
+    pages.set(id, page);
+    log.append(page);
+  }
+  if (state) content.push(items, log);
   const evidence = notes();
   for (const [status, title] of [
     ['gesichert', 'Gesichertes Wissen'],
@@ -244,23 +294,23 @@ function dossier() {
     if (!selected.length) group.append(el('p', 'Noch kein Eintrag.', 'empty'));
     for (const n of selected) {
       const entry = el('div', null, 'fact');
-      entry.append(el('strong', n.title), el('p', fmt(n.text)));
+      const s = SZENEN[n.scene];
+      const card = n.id === 'karte' && items.querySelector('.saved-card');
+      const label = card ? '2. Oktober 1944 · Postkarte' : s.date + ' · ' + s.title;
+      const source = btn(label, 'fact-source', () => {
+        if (!card) log.open = true;
+        const page = card || pages.get(n.scene);
+        page.open = true;
+        page.firstElementChild.focus({ preventScroll: true });
+        page.scrollIntoView({ block: 'start' });
+      });
+      source.prepend(icon('book'));
+      entry.append(el('strong', n.title), el('p', fmt(n.text)), source);
       group.append(entry);
     }
     content.push(group);
   }
-  const log = el('details', null, 'log');
-  log.append(el('summary', 'Begegnungen und Familienpost nachlesen'));
-  for (const id of visited()) {
-    const s = SZENEN[id];
-    const page = el('details');
-    page.append(el('summary', s.date + ' · ' + s.title));
-    for (const p of s.paragraphs) page.append(el('p', fmt(p)));
-    const copy = state.path.find((step) => step.id === id)?.letter;
-    if (copy) page.append(el('p', copy, 'letter-copy'));
-    log.append(page);
-  }
-  if (state) content.push(log, btn('Neue Suche beginnen', 'text-button', restart));
+  if (state) content.push(btn('Neue Suche beginnen', 'text-button', restart));
   if (hasOld) content.push(legacy());
   modal('Das Dossier', ...content);
 }
@@ -314,6 +364,7 @@ function objectView(type) {
   const year = state ? SZENEN[state.scene].year : 1944;
   const title = type === 'dose' ? 'Die Blechdose' : 'Der Hinterhof';
   const list = el('div', null, 'object-pages');
+  const contents = type === 'dose' && state ? [keepsakes()] : [];
   const years = (type === 'dose' ? [1944, 1946, 1949] : [1944, 1945, 1949]).filter((y) => y <= year);
   for (const y of years) {
     const id = type + '-' + y;
@@ -321,7 +372,7 @@ function objectView(type) {
     fig.append(picture(id), el('figcaption', y + ' · ' + names[id]));
     list.append(fig);
   }
-  modal(title, list, el('p', 'Gezeichnete Ansicht der fiktiven Familiengeschichte.', 'empty'));
+  modal(title, ...contents, list, el('p', 'Gezeichnete Ansicht der fiktiven Familiengeschichte.', 'empty'));
 }
 function archiveCard(title, description, id, fn) {
   const c = btn('', 'desk-card', fn);
@@ -423,7 +474,7 @@ function currentRoute() {
 }
 function familyText(s) {
   const block = el('div', null, 'scene-text');
-  for (const [i, p] of s.paragraphs.entries()) {
+  for (const [i, p] of sceneLines(s).entries()) {
     if (s.mail && i === s.mail.start) {
       const sheet = el('section', null, 'incoming-letter');
       sheet.append(el('div', s.mail.caption, 'letter-label'));
@@ -434,6 +485,69 @@ function familyText(s) {
       block.append(sheet);
     } else if (!s.mail || i < s.mail.start || i > s.mail.end) block.append(el('p', fmt(p), 'narrative'));
   }
+  return block;
+}
+function choiceButton(choice) {
+  const b = btn(fmt(choice.label), 'choice', () => visit(choice.to));
+  b.dataset.to = choice.to;
+  b.append(icon('arrow'));
+  return b;
+}
+function compareNames(s) {
+  const block = el('section', null, 'comparison');
+  const slips = el('div', null, 'name-slips');
+  const hint = el('p', '', 'compare-hint');
+  hint.setAttribute('role', 'status');
+  const actions = el('div', null, 'choices');
+  const fields = [
+    ['vor', 'Vorname', 'Helene', 'Helene'],
+    ['ehe', 'Ehename', 'Mertens', 'Martens'],
+    ['geburt', 'Geburtsname', 'Lenz', 'Kruse'],
+  ];
+  const records = state.scene === 'aVergleich'
+    ? ['Hochzeitsbild', visited().includes('aBriefMartens') ? 'Brief von Frau Martens' : 'Zettel aus der Flickstube']
+    : ['Streifen aus der Dose', 'Auskunft in der Schneiderei'];
+  const refresh = () => {
+    const { left, right } = state.draft;
+    for (const button of slips.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(state.draft[button.dataset.side] === button.dataset.field));
+    }
+    actions.replaceChildren();
+    if (!left && !right) hint.textContent = 'Wähle auf jedem Zettel eine Angabe zum Vergleich.';
+    else if (!left || !right) hint.textContent = 'Wähle die passende Zeile auf dem anderen Zettel.';
+    else if (left !== right) hint.textContent = 'Die Zeilen erzählen Verschiedenes. Vergleiche zum Beispiel beide Vornamen.';
+    else {
+      hint.textContent = {
+        vor: 'Beide heißen Helene. Paul fragt, woran ihr sie trotzdem unterscheiden könnt.',
+        ehe: 'Nur ein Buchstabe ist anders. Ein Hörfehler oder ein Schreibfehler wäre möglich. Wie hießen die Frauen vor ihrer Hochzeit?',
+        geburt: 'Lenz und Kruse. Selbst wenn der eine Buchstabe im Ehenamen verwischt ist, könnt ihr die beiden Frauen jetzt unterscheiden.',
+      }[left];
+      for (const choice of choices(s, state.path)) {
+        if (left === (choice.field || 'geburt')) actions.append(choiceButton(choice));
+      }
+    }
+  };
+  records.forEach((title, index) => {
+    const side = index ? 'right' : 'left';
+    const slip = el('div', null, 'name-slip');
+    slip.setAttribute('role', 'group');
+    slip.setAttribute('aria-label', title);
+    slip.append(el('strong', title));
+    for (const [field, label, first, second] of fields) {
+      const button = btn('', 'name-line', () => {
+        state.draft[side] = field;
+        persist();
+        refresh();
+      });
+      button.dataset.side = side;
+      button.dataset.field = field;
+      button.append(el('small', label), el('span', index ? second : first));
+      slip.append(button);
+    }
+    slips.append(slip);
+  });
+  block.append(el('h2', 'Pauls Notizzettel'), slips, el('p', 'Fiktive Familienunterlagen', 'dok-credit'), hint, actions);
+  refresh();
   return block;
 }
 function scene() {
@@ -448,8 +562,11 @@ function scene() {
     icon('chevron'),
     el('span', currentRoute()),
   );
-  trail.append(crumbs, btn('Dossier öffnen', 'top-dossier', dossier));
-  const layout = el('div', null, 'scene-layout');
+  const count = notes().length;
+  const folder = btn('Dossier · ' + count, 'top-dossier', dossier);
+  folder.prepend(icon('dossier'));
+  trail.append(crumbs, folder);
+  const layout = el('div', null, 'scene-layout' + (s.task ? '' : ' reading'));
   const article = el('article', null, 'story-content');
   const eyebrow = el('p', null, 'eyebrow');
   eyebrow.append(el('span', null, 'rule'), document.createTextNode(s.date + ' · ' + s.place));
@@ -473,6 +590,8 @@ function scene() {
         },
       }),
     );
+  } else if (s.compare) {
+    article.append(compareNames(s));
   } else if (s.ending) {
     const actions = el('div', null, 'choices');
     actions.append(
@@ -482,12 +601,7 @@ function scene() {
     article.append(actions);
   } else {
     const actions = el('div', null, 'choices');
-    for (const choice of choices(s, state.path)) {
-      const b = btn(fmt(choice.label), 'choice', () => visit(choice.to));
-      b.dataset.to = choice.to;
-      b.append(icon('arrow'));
-      actions.append(b);
-    }
+    for (const choice of choices(s, state.path)) actions.append(choiceButton(choice));
     article.append(actions);
   }
   if (s.sources?.length) {
@@ -500,7 +614,7 @@ function scene() {
   const imageBtn = btn('', 'art-button', () =>
     modal(
       s.title,
-      picture(s.image, 'large-image'),
+      bildlupe(picture(s.image, 'large-image')),
       el('p', names[s.image] || 'Gezeichnete Spielszene.', 'empty'),
     ),
   );
@@ -512,7 +626,7 @@ function scene() {
   for (const [label, id, fn] of [
     ['Blechdose betrachten', 'tin', () => objectView('dose')],
     ['Hofansichten vergleichen', 'map', () => objectView('hof')],
-    ['Dossier · ' + notes().length + ' Einträge', 'dossier', dossier],
+    [count === 1 ? 'Dossier · 1 Eintrag' : 'Dossier · ' + count + ' Einträge', 'dossier', dossier],
   ]) {
     const b = btn(label, 'side-action', fn);
     b.prepend(icon(id));
